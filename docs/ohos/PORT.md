@@ -229,6 +229,38 @@ GOROOT=/tmp/go1273 ./scripts/ohos/build_core_ohos.sh --napi
 The resulting `libhiddifycore.so` has **0 `R_AARCH64_TLS_TPREL64`** and 1 `R_AARCH64_TLSDESC`, which
 is what musl needs for `dlopen`. `build_core_ohos.sh` now refuses to package a core that still has
 TPREL relocations, so this cannot silently regress.
+
+### 5.2 State after the core loads (2026-12-13, on device)
+
+Works: the module loads, the core answers on `127.0.0.1:17078`, the extension starts in `:vpn`,
+`vpnConnection.create()` returns an fd, `vpn-tun` comes up (`172.19.0.1/30`), sing-box accepts it
+(`tunnel up with profile bigt.ai VPN`), the system shows the VPN key, and status reaches the UI
+through a common event.
+
+Does not work: **the outbound dial**. Every attempt leaves with the tun's own address and dies:
+
+```
+open connection to 43.132.208.9:8443 ... read tcp 172.19.0.1:38722->43.132.208.9:8443: reset
+```
+
+What was tried, and what the device says about each:
+
+* per-socket `protect(fd)` — called and answers `ok` (thousands of times), but the ArkTS API returns
+  a Promise, so the core's `connect()` races it. The Go→ArkTS hand-off is now blocking; no change.
+* `vpnConnection.protectProcessNet()` (API 22+) — resolves (`PROTECT-PROCESS ok`), no change: the
+  sockets still leave with the tun address.
+* excluded routes — the extension reads the proxy servers from the generated config and adds them
+  (plus LAN ranges) with `isExcludedRoute`; `excluded 8 proxy endpoints from the tunnel` is logged,
+  no change.
+* `/proc/net/route` on the device shows only link-scope routes (`wlan0 192.168.178.0/24`,
+  `vpn-tun 172.19.0.0/30`) and **no default route via vpn-tun**, so HarmonyOS is not applying the
+  default routes this VpnConfig asks for in the main table. The tun address as the source suggests a
+  per-uid policy table instead, which the excluded routes above do not reach.
+
+Next things to try, in order: check `ip rule`/per-uid tables through the `netmanager` dumps
+(`hidumper -s NetConnManagerService`), confirm whether `isExcludedRoute` needs the gateway filled,
+and as a last resort run the core in the UI process (whose traffic the VPN does not capture) and
+pass the tun fd from the extension over RPC.
 * `ohos/entry/src/main/cpp/napi_init.cpp` — NAPI module `libhiddify_napi.so`: registers the four
   functions, and delivers Go→ArkTS callbacks (`protect(fd)`, `log(line)`) through a
   `napi_threadsafe_function`.
