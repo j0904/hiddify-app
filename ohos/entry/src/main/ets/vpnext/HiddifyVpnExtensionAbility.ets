@@ -19,11 +19,13 @@ import { vpnExtension } from '@kit.NetworkKit';
 import { Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { connection } from '@kit.NetworkKit';
+import { fileIo } from '@kit.CoreFileKit';
 
 import { CoreHost, CoreSetupOptions, CoreStartOptions } from '../plugins/CoreHost';
 import { CoreAlert, CoreStatus, ServiceState } from '../plugins/ServiceState';
 import { TunConfig, Tunnel } from './TunConfig';
-import { VpnStartParams } from './VpnShell';
+import { VPN_START_PARAMS_FILE, VpnStartParams } from './VpnShell';
 
 const TAG = 'Hiddify/VpnExt';
 const DOMAIN = 0x0000;
@@ -34,9 +36,17 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
 
   onCreate(want: Want): void {
     hilog.info(DOMAIN, TAG, 'onCreate');
-    const parameters = want.parameters;
-    const raw = parameters === undefined ? undefined : parameters['hiddify'] as string;
-    if (raw === undefined || raw.length === 0) {
+    let raw = '';
+    try {
+      raw = fileIo.readTextSync(`${this.context.filesDir}/${VPN_START_PARAMS_FILE}`);
+    } catch (error) {
+      hilog.warn(DOMAIN, TAG, 'no start parameters file: %{public}s', JSON.stringify(error));
+    }
+    if (raw.length === 0) {
+      const parameters = want.parameters;
+      raw = (parameters === undefined ? undefined : parameters['hiddify'] as string) ?? '';
+    }
+    if (raw.length === 0) {
       this.fail(CoreAlert.StartService, 'the extension was started without its parameters');
       return;
     }
@@ -65,15 +75,24 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
     // 2. The core: sockets it opens bypass the tunnel, its log lines reach the screen.
     CoreHost.registerHost(
       (socketFd: number) => {
-        tunnel.protect(socketFd).catch((error: BusinessError) => {
-          hilog.warn(DOMAIN, TAG, 'protect(%{public}d): %{public}s', socketFd, JSON.stringify(error));
-        });
+        tunnel.protect(socketFd)
+          .then(() => hilog.info(DOMAIN, TAG, 'protect(%{public}d) ok', socketFd))
+          .catch((error: BusinessError) => {
+            hilog.error(DOMAIN, TAG, 'protect(%{public}d) failed: %{public}s', socketFd, JSON.stringify(error));
+          });
       },
       (line: string) => {
         hilog.info(DOMAIN, TAG, '%{public}s', line);
       },
     );
     CoreHost.setTunFd(fd);
+
+    // The core dials the proxy from this process; without this its sockets would leave through the
+    // tunnel it just created.
+    await tunnel.protectProcess();
+
+    // Go cannot see interfaces from this process (netlink is denied), so the platform answers.
+    await this.reportDefaultInterface();
 
     const setupError = CoreHost.setup(this.setupOptions(params));
     if (setupError.length > 0) {
@@ -94,6 +113,27 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
     this.started = true;
     ServiceState.get().setStatus(CoreStatus.Started);
     hilog.info(DOMAIN, TAG, 'tunnel up with profile %{public}s', params.profileName);
+  }
+
+  /** Hands the core the interface traffic leaves through, which only ArkTS can ask for. */
+  private async reportDefaultInterface(): Promise<void> {
+    try {
+      const net = connection.getDefaultNetSync();
+      const properties = await connection.getConnectionProperties(net);
+      const name = properties.interfaceName;
+      if (name === undefined || name.length === 0) {
+        hilog.warn(DOMAIN, TAG, 'no default interface name');
+        return;
+      }
+      const addresses: string[] = [];
+      for (const link of properties.linkAddresses) {
+        addresses.push(`${link.address.address}/${link.prefixLength}`);
+      }
+      CoreHost.setDefaultInterface(name, addresses.join(','));
+      hilog.info(DOMAIN, TAG, 'default interface %{public}s %{public}s', name, addresses.join(','));
+    } catch (error) {
+      hilog.warn(DOMAIN, TAG, 'default interface lookup failed: %{public}s', JSON.stringify(error));
+    }
   }
 
   private setupOptions(params: VpnStartParams): CoreSetupOptions {

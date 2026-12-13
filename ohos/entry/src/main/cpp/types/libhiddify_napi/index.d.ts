@@ -14,6 +14,12 @@ export const stop: () => void;
 /** PEM bytes of the gRPC server certificate (empty when the core is not up yet). */
 export const getServerPublicKey: () => string;
 
+/**
+ * The physical interface traffic leaves through, as ArkTS reports it. Go cannot enumerate
+ * interfaces in the extension process (HarmonyOS denies netlink), so this is the only source.
+ */
+export const setDefaultInterface: (name: string, addressesCsv: string) => void;
+
 /** The fd the VPN extension created; the core's openTun returns it instead of asking the host. */
 export const setTunFd: (fd: number) => void;
 

@@ -184,6 +184,22 @@ napi_value GetServerPublicKey(napi_env env, napi_callback_info info) {
   return TakeOwnedString(env, HiddifyGetServerPublicKey());
 }
 
+napi_value SetDefaultInterface(napi_env env, napi_callback_info info) {
+  size_t argc = 2;
+  napi_value argv[2] = {nullptr, nullptr};
+  napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr);
+  std::string name;
+  std::string addresses;
+  if (argc >= 1) {
+    name = ReadString(env, argv[0]);
+  }
+  if (argc >= 2) {
+    addresses = ReadString(env, argv[1]);
+  }
+  HiddifySetDefaultInterface(const_cast<char*>(name.c_str()), const_cast<char*>(addresses.c_str()));
+  return nullptr;
+}
+
 napi_value SetTunFd(napi_env env, napi_callback_info info) {
   size_t argc = 1;
   napi_value argv[1] = {nullptr};
@@ -239,6 +255,7 @@ napi_value Init(napi_env env, napi_value exports) {
       {"stop", nullptr, Stop, nullptr, nullptr, nullptr, napi_default, nullptr},
       {"getServerPublicKey", nullptr, GetServerPublicKey, nullptr, nullptr, nullptr, napi_default, nullptr},
       {"setTunFd", nullptr, SetTunFd, nullptr, nullptr, nullptr, napi_default, nullptr},
+      {"setDefaultInterface", nullptr, SetDefaultInterface, nullptr, nullptr, nullptr, napi_default, nullptr},
       {"setHost", nullptr, SetHost, nullptr, nullptr, nullptr, napi_default, nullptr},
   };
   napi_define_properties(env, exports, sizeof(properties) / sizeof(properties[0]), properties);

@@ -52,6 +52,10 @@ napi_value SetTunFd(napi_env env, napi_callback_info info) {
   return nullptr;
 }
 
+napi_value SetDefaultInterface(napi_env env, napi_callback_info info) {
+  return nullptr;
+}
+
 napi_value SetHost(napi_env env, napi_callback_info info) {
   return nullptr;
 }
@@ -63,6 +67,7 @@ napi_value Init(napi_env env, napi_value exports) {
       {"stop", nullptr, Stop, nullptr, nullptr, nullptr, napi_default, nullptr},
       {"getServerPublicKey", nullptr, GetServerPublicKey, nullptr, nullptr, nullptr, napi_default, nullptr},
       {"setTunFd", nullptr, SetTunFd, nullptr, nullptr, nullptr, napi_default, nullptr},
+      {"setDefaultInterface", nullptr, SetDefaultInterface, nullptr, nullptr, nullptr, napi_default, nullptr},
       {"setHost", nullptr, SetHost, nullptr, nullptr, nullptr, napi_default, nullptr},
   };
   napi_define_properties(env, exports, sizeof(properties) / sizeof(properties[0]), properties);

@@ -10,7 +10,8 @@
  */
 
 import { setup as nativeSetup, start as nativeStart, stop as nativeStop,
-  getServerPublicKey, setTunFd as nativeSetTunFd, setHost as nativeSetHost } from 'libhiddify_napi.so';
+  getServerPublicKey, setTunFd as nativeSetTunFd, setDefaultInterface as nativeSetDefaultInterface,
+  setHost as nativeSetHost } from 'libhiddify_napi.so';
 
 export interface CoreSetupOptions {
   baseDir: string;
@@ -55,6 +56,14 @@ export class CoreHost {
    * hands the fd over here; the core's PlatformInterface.openTun returns it instead of asking the
    * host, which keeps the fd away from a Go→JS round trip.
    */
+  /**
+   * The interface traffic leaves through. The core cannot look it up itself here: HarmonyOS denies
+   * the netlink socket Go uses, so @ohos.net.connection answers instead.
+   */
+  static setDefaultInterface(name: string, addressesCsv: string): void {
+    nativeSetDefaultInterface(name, addressesCsv);
+  }
+
   static setTunFd(fd: number): void {
     nativeSetTunFd(fd);
   }

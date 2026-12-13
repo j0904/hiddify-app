@@ -20,21 +20,23 @@ class HapticService extends _$HapticService {
     await _preferences.setBool(hapticFeedbackPrefKey, value);
   }
 
-  Future<void> lightImpact() async {
-    if (state) {
-      await HapticFeedback.lightImpact();
-    }
-  }
+  // Haptics are decoration: a platform without a vibrator (HarmonyOS's engine has no handler for
+  // HapticFeedback.vibrate, it answers PlatformException 201) must not abort the action that asked
+  // for the tap — connect() did exactly that before this guard.
+  Future<void> lightImpact() => _impact(HapticFeedback.lightImpact);
 
-  Future<void> mediumImpact() async {
-    if (state) {
-      await HapticFeedback.mediumImpact();
-    }
-  }
+  Future<void> mediumImpact() => _impact(HapticFeedback.mediumImpact);
 
-  Future<void> heavyImpact() async {
-    if (state) {
-      await HapticFeedback.heavyImpact();
+  Future<void> heavyImpact() => _impact(HapticFeedback.heavyImpact);
+
+  Future<void> _impact(Future<void> Function() feedback) async {
+    if (!state) return;
+    try {
+      await feedback();
+    } on PlatformException {
+      // no vibrator on this platform
+    } on MissingPluginException {
+      // same, for engines that do not wire the channel at all
     }
   }
 }

@@ -105,6 +105,7 @@ export default class HiddifyPlugin implements FlutterPlugin, MethodCallHandler {
     this.alertListener = (payload: AlertPayload) => {
       this.alertsSink?.success(payload);
     };
+    ServiceState.subscribeRemote();
     ServiceState.get().addStatusListener(this.statusListener);
     ServiceState.get().addAlertListener(this.alertListener);
 

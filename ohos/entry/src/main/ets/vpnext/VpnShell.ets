@@ -11,12 +11,21 @@ import { common, Want } from '@kit.AbilityKit';
 import { vpnExtension } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { fileIo } from '@kit.CoreFileKit';
 
 const TAG = 'Hiddify/VpnShell';
 const DOMAIN = 0x0000;
 
 /** Must match extensionAbilities[].name in module.json5 (docs/ohos/MODULE.md). */
 export const VPN_EXTENSION_ABILITY = 'HiddifyVpnExtAbility';
+
+/**
+ * The start parameters travel through a file, not through want.parameters: the extension is a
+ * different process, and what reaches it that way is not guaranteed to keep the map intact (it
+ * arrived empty on HarmonyOS 7). The file lives in the app's own files dir, which both processes
+ * share.
+ */
+export const VPN_START_PARAMS_FILE = 'vpn-start.json';
 
 export interface VpnStartParams {
   baseDir: string;
@@ -54,6 +63,13 @@ export class VpnShell {
         hiddify: JSON.stringify(params),
       },
     };
+    const file = fileIo.openSync(`${context.filesDir}/${VPN_START_PARAMS_FILE}`,
+      fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
+    try {
+      fileIo.writeSync(file.fd, JSON.stringify(params));
+    } finally {
+      fileIo.closeSync(file);
+    }
     // The system shows its trust dialog here the first time. The promise settles when the
     // extension is started, not when the tunnel is up: status arrives through ServiceState.
     await vpnExtension.startVpnExtensionAbility(want);

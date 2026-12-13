@@ -1,3 +1,7 @@
+import { commonEventManager } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
 /**
  * Status and alert fan-out — the HarmonyOS counterpart of Android's
  * MainActivity.serviceStatus / serviceAlerts (see android/.../EventHandler.kt).
@@ -43,6 +47,16 @@ export interface AlertPayload {
 export type StatusListener = (payload: StatusPayload) => void;
 export type AlertListener = (payload: AlertPayload) => void;
 
+const TAG = 'Hiddify/ServiceState';
+const DOMAIN = 0x0000;
+
+/**
+ * The VPN extension runs in its own process (module.json5 gives it one), so the singleton below
+ * only reaches listeners inside that process. Status has to cross to the UI, which owns the event
+ * channels: a common event carries it, same bundle, both processes.
+ */
+const STATUS_EVENT = 'ai.bigt.hiddify.status';
+
 export class ServiceState {
   private static instance: ServiceState | null = null;
 
@@ -78,15 +92,67 @@ export class ServiceState {
     this.alertListeners = this.alertListeners.filter((it: AlertListener) => it !== listener);
   }
 
+  private static subscribed = false;
+
+  /** Forwards this process' status payloads to the other one. */
+  private static publish(payload: Object): void {
+    try {
+      commonEventManager.publish(STATUS_EVENT, { parameters: { payload: JSON.stringify(payload) } },
+        (error: BusinessError) => {
+          if (error) {
+            hilog.warn(DOMAIN, TAG, 'publish failed: %{public}s', JSON.stringify(error));
+          }
+        });
+    } catch (error) {
+      hilog.warn(DOMAIN, TAG, 'publish threw: %{public}s', JSON.stringify(error));
+    }
+  }
+
+  /** Listens for the other process' payloads; call once from the UI plugin. */
+  static subscribeRemote(): void {
+    if (ServiceState.subscribed) {
+      return;
+    }
+    ServiceState.subscribed = true;
+    const info: commonEventManager.CommonEventSubscribeInfo = { events: [STATUS_EVENT] };
+    commonEventManager.createSubscriber(info)
+      .then((subscriber: commonEventManager.CommonEventSubscriber) => {
+        commonEventManager.subscribe(subscriber, (error: BusinessError, data: commonEventManager.CommonEventData) => {
+          if (error) {
+            return;
+          }
+          const parameters = data.parameters;
+          if (parameters === undefined) {
+            return;
+          }
+          const raw = parameters['payload'] as string;
+          if (raw === undefined || raw.length === 0) {
+            return;
+          }
+          const payload = JSON.parse(raw) as StatusPayload;
+          ServiceState.get().dispatchRemote(payload);
+        });
+      })
+      .catch((error: BusinessError) => {
+        hilog.warn(DOMAIN, TAG, 'subscribe failed: %{public}s', JSON.stringify(error));
+      });
+  }
+
+  /** A payload that arrived from the other process: hand it to the local listeners only. */
+  dispatchRemote(payload: StatusPayload): void {
+    this.status = payload.status as CoreStatus;
+    this.statusListeners.forEach((listener: StatusListener) => {
+      listener(payload);
+    });
+  }
+
   setStatus(status: CoreStatus): void {
     this.status = status;
     const payload: StatusPayload = { status: String(status) };
     this.statusListeners.forEach((listener: StatusListener) => {
       listener(payload);
     });
-    // TODO(ohos): if the extension ends up in its own process, publish the payload with
-    // commonEventManager.publish('ai.bigt.vpn.status', { parameters: payload }) and mirror it into
-    // the UI process' listeners in subscribe().
+    ServiceState.publish(payload);
   }
 
   alert(alert: CoreAlert, message: string): void {
@@ -99,5 +165,6 @@ export class ServiceState {
     this.alertListeners.forEach((listener: AlertListener) => {
       listener(payload);
     });
+    ServiceState.publish(payload);
   }
 }

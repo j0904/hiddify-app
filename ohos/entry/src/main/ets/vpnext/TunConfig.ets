@@ -174,6 +174,16 @@ export class Tunnel {
     await this.connection.protect(socketFd);
   }
 
+  /**
+   * The whole extension process (the one the core runs in) bypasses the tunnel. Per-fd protect()
+   * is asynchronous, so the core's dial could leave before the protect landed and go back into the
+   * tunnel; this is synchronous in effect and covers every socket the core will open.
+   */
+  async protectProcess(): Promise<void> {
+    await this.connection.protectProcessNet();
+    hilog.info(DOMAIN, TAG, 'process network protected');
+  }
+
   async destroy(): Promise<void> {
     if (this.fd >= 0) {
       this.fd = -1;
