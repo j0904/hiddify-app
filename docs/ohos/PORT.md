@@ -230,32 +230,30 @@ The resulting `libhiddifycore.so` has **0 `R_AARCH64_TLS_TPREL64`** and 1 `R_AAR
 is what musl needs for `dlopen`. `build_core_ohos.sh` now refuses to package a core that still has
 TPREL relocations, so this cannot silently regress.
 
-### 5.2 State after the core loads (2026-12-13, on device)
+### 5.2 Working (2026-12-13, on device)
 
-Works: the module loads, the core answers on `127.0.0.1:17078`, the extension starts in `:vpn`,
-`vpnConnection.create()` returns an fd, `vpn-tun` comes up (`172.19.0.1/30`), sing-box accepts it
-(`tunnel up with profile bigt.ai VPN`), the system shows the VPN key, and status reaches the UI
-through a common event.
+Verified on a MatePad Mini (HarmonyOS 7.0.0.130, API 26):
 
-Does not work: **the outbound dial**. Every attempt leaves with the tun's own address and dies:
+* the module loads (TLSDESC, no `initial-exec` refusal) and the core answers on `127.0.0.1:17078`;
+* the extension starts in `:vpn`, `vpnConnection.create()` returns an fd, `vpn-tun` comes up;
+* sing-box starts on that fd (`tunnel up with profile bigt.ai VPN`), the UI reports **Connected**
+  with a latency (214 ms) and the outbound `dai-vpn-us1002 · VLESS · TCP · REALITY`;
+* **traffic actually leaves through the node**: the device browser's `ipinfo.io` answers
+  `43.162.83.138 / Santa Clara / US`, which is that same server, while the home connection is
+  `185.106.149.239 / DE`.
 
-```
-open connection to 43.132.208.9:8443 ... read tcp 172.19.0.1:38722->43.132.208.9:8443: reset
-```
+The pieces that mattered, each found from device logs:
 
-What was tried, and what the device says about each:
-
-* per-socket `protect(fd)` — called and answers `ok` (thousands of times), but the ArkTS API returns
-  a Promise, so the core's `connect()` races it. The Go→ArkTS hand-off is now blocking; no change.
-* `vpnConnection.protectProcessNet()` (API 22+) — resolves (`PROTECT-PROCESS ok`), no change: the
-  sockets still leave with the tun address.
-* excluded routes — the extension reads the proxy servers from the generated config and adds them
-  (plus LAN ranges) with `isExcludedRoute`; `excluded 8 proxy endpoints from the tunnel` is logged,
-  no change.
-* `/proc/net/route` on the device shows only link-scope routes (`wlan0 192.168.178.0/24`,
-  `vpn-tun 172.19.0.0/30`) and **no default route via vpn-tun**, so HarmonyOS is not applying the
-  default routes this VpnConfig asks for in the main table. The tun address as the source suggests a
-  per-uid policy table instead, which the excluded routes above do not reach.
+| symptom | cause | fix |
+|---|---|---|
+| extension started without parameters | `want.parameters` arrives empty across processes | parameters travel in a file in the shared sandbox |
+| UI stuck on "Connecting"/"Disconnecting" | `ServiceState` is per-process, extension runs in `:vpn` | status published as a common event |
+| connect aborted | OHOS engine has no vibrator handler, `PlatformException` escaped `connect()` | haptics are best-effort |
+| `missing outbound options registry` | started with `context.Background()` | `libbox.BaseContext()` |
+| `query tun name: permission denied` | `TUNGETIFF` denied to the extension | platform states the name (`vpn-tun`) |
+| `no available network interface` | Go cannot enumerate interfaces here (`netlinkrib: permission denied`) | ArkTS reports the default interface + addresses; libbox resolves by name |
+| `connection reset` from `172.19.0.1` | the core's own sockets were captured by the tunnel | app package excluded (`blockedApplications`) + process protect |
+| stop never returned | `stopVpnExtensionAbility` promise may not settle | raced against a 5 s timer |
 
 Next things to try, in order: check `ip rule`/per-uid tables through the `netmanager` dumps
 (`hidumper -s NetConnManagerService`), confirm whether `isExcludedRoute` needs the gateway filled,
