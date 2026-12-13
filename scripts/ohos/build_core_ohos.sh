@@ -104,18 +104,27 @@ case ",$TAGS," in
   *,tfogo_checklinkname0,*) LDFLAGS="$LDFLAGS -checklinkname=0" ;;
 esac
 
-go build -buildmode=c-archive \
+# The core must be a DSO that musl will dlopen, which stock Go cannot produce (initial-exec TLS).
+# Build it with a Go toolchain carrying the TLSDESC patch (golang/go#75048), then this is a plain
+# c-shared build:
+#   GOROOT=/path/to/patched/go go env GOROOT   # go1.27.3 + the patch, reports go1.27.3
+# See docs/ohos/PORT.md §5.1 for how that toolchain is produced.
+go build -buildmode=c-shared \
   -trimpath \
   -tags "${TAGS:-}" \
   -ldflags "$LDFLAGS" \
-  -o "$OUT_DIR/libhiddifycore.a" \
+  -o "$OUT_DIR/libhiddifycore.so" \
   ./platform/ohos
 
-ARCHIVE=$OUT_DIR/libhiddifycore.a
-[[ -f $ARCHIVE ]] || die "no archive produced"
-echo "built $(du -h "$ARCHIVE" | cut -f1) archive"
+CORE_SO=$OUT_DIR/libhiddifycore.so
+[[ -f $CORE_SO ]] || die "no .so produced"
+echo "built $(du -h "$CORE_SO" | cut -f1) core"
 
-"$NATIVE/llvm/bin/llvm-readelf" -h "$ARCHIVE" 2>/dev/null | grep -E 'Class|Machine|Type' || true
+# A TPREL relocation here means stock Go: musl will refuse to dlopen the library on the device.
+TPREL=$("$NATIVE/llvm/bin/llvm-readelf" -r "$CORE_SO" | grep -c TPREL || true)
+TLSDESC=$("$NATIVE/llvm/bin/llvm-readelf" -r "$CORE_SO" | grep -c TLSDESC || true)
+echo "tls relocations: TPREL=$TPREL TLSDESC=$TLSDESC"
+[[ $TPREL -eq 0 && $TLSDESC -gt 0 ]] || die "the core still uses initial-exec TLS: build it with the TLSDESC toolchain (docs/ohos/PORT.md §5.1)"
 
 # --- optional: link the NAPI module ---------------------------------------------------------
 if [[ $BUILD_NAPI == 1 ]]; then
@@ -127,8 +136,9 @@ if [[ $BUILD_NAPI == 1 ]]; then
     -I"$OUT_DIR" \
     -o "$LIBS_DIR/libhiddify_napi.so" \
     "$SRC" \
-    "$ARCHIVE" \
+    -L"$OUT_DIR" -lhiddifycore -Wl,-rpath,'"'"'$ORIGIN'"'"' \
     -lace_napi.z -lhilog_ndk.z -ldl -lm -pthread
+  cp "$CORE_SO" "$LIBS_DIR/libhiddifycore.so"
   # The Go archive carries DWARF the HAP has no use for: 149 MB -> ~40 MB after stripping.
   "$NATIVE/llvm/bin/llvm-strip" --strip-debug "$LIBS_DIR/libhiddify_napi.so" || true
   "$NATIVE/llvm/bin/llvm-readelf" -d "$LIBS_DIR/libhiddify_napi.so" | grep NEEDED || true

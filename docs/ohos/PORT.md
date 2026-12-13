@@ -214,6 +214,21 @@ What does work, per projects that ship this (tailscale-harmony, `sysit/hey`, SSR
 
 Until one of those is done, the app runs with `stub.cpp` and every core call fails with
 "hiddify-core has no HarmonyOS build yet" — visible in the UI, not silent.
+
+**Resolved (2026-12-13):** option 1, without touching the core's dependencies. Stock go1.27.3 source
+plus the patch from golang/go#75048 (branch `jgowdy/go` @ `1a087d05`) applies cleanly; the resulting
+toolchain reports `go1.27.3`, so `go.mod` and `libxray` are satisfied unchanged.
+
+```
+cp -r <go1.27.3 tree> /tmp/go1273 && chmod -R u+w /tmp/go1273
+patch -p1 --forward --fuzz=3 < tls.patch        # git diff HEAD~1 HEAD of the PR branch
+cd /tmp/go1273/src && GOROOT_BOOTSTRAP=<any go1.24+> ./make.bash
+GOROOT=/tmp/go1273 ./scripts/ohos/build_core_ohos.sh --napi
+```
+
+The resulting `libhiddifycore.so` has **0 `R_AARCH64_TLS_TPREL64`** and 1 `R_AARCH64_TLSDESC`, which
+is what musl needs for `dlopen`. `build_core_ohos.sh` now refuses to package a core that still has
+TPREL relocations, so this cannot silently regress.
 * `ohos/entry/src/main/cpp/napi_init.cpp` — NAPI module `libhiddify_napi.so`: registers the four
   functions, and delivers Go→ArkTS callbacks (`protect(fd)`, `log(line)`) through a
   `napi_threadsafe_function`.
