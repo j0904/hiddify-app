@@ -18,7 +18,9 @@ import 'package:rxdart/rxdart.dart';
 
 class CoreInterfaceMobile extends CoreInterface with InfraLogger {
   @override
-  bool get coreSharesProcess => Platform.isAndroid;
+  // The VPN extension and the UI run in one process on HarmonyOS, as the VPN service does on
+  // Android, so the two gRPC channels reach one core and its log must not be listed twice.
+  bool get coreSharesProcess => Platform.isAndroid || Platform.operatingSystem == 'ohos';
 
   static const channelPrefix = "com.hiddify.app";
   static const methodChannel = MethodChannel("$channelPrefix/method");
