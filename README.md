@@ -17,7 +17,7 @@
 
 ## What is the Hiddify app?
 
-The Hiddify app is a free, open-source and ad-free proxy and VPN client for **Android, iOS, Windows, macOS and Linux**. It is built on [sing-box](https://github.com/SagerNet/sing-box) and works with almost every protocol and subscription format, so you can use it with any proxy panel, including [Hiddify Manager](https://github.com/hiddify/Hiddify-Manager).
+The Hiddify app is a free, open-source and ad-free proxy and VPN client for **Android, iOS, Windows, macOS and Linux** — and, from source, **[HarmonyOS](harmonyos.md)**. It is built on [sing-box](https://github.com/SagerNet/sing-box) and works with almost every protocol and subscription format, so you can use it with any proxy panel, including [Hiddify Manager](https://github.com/hiddify/Hiddify-Manager).
 
 <div align=center>
 <img width=90% alt="Hiddify app" src="docs/demo-en.webp">
@@ -25,7 +25,7 @@ The Hiddify app is a free, open-source and ad-free proxy and VPN client for **An
 
 ## 🚀 Main features
 
-- ✈️ **One app on every device:** Android (phones and Android TV), iOS, Windows, macOS and Linux.
+- ✈️ **One app on every device:** Android (phones and Android TV), iOS, Windows, macOS, Linux and HarmonyOS.
 - 🎁 **Free profiles:** connect without a server of your own with the built-in free WARP and Psiphon profiles.
 - 🟡 **Many protocols:** VLESS, VMess, Trojan, Reality, Shadowsocks, Hysteria2, TUIC, WireGuard, SSH, AnyTLS and more, with the latest [Xray-core](https://github.com/XTLS/Xray-core) and sing-box features such as [VLESS encryption](https://github.com/hiddify/hiddify-sing-box/blob/v5/docs/hiddify/features/protocols/vless-encryption.en.md).
 - 🔗 **Every subscription format:** sing-box, V2Ray (Base64 or plain links), Clash and Clash Meta, with automatic subscription updates.
