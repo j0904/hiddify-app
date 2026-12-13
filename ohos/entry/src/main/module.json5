@@ -1,0 +1,68 @@
+
+{
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": [
+      "phone",
+      "tablet",
+      "2in1"
+    ],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:EntryAbility_desc",
+        "icon": "$media:icon",
+        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:icon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [
+          {
+            "entities": [
+              "entity.system.home"
+            ],
+            "actions": [
+              "action.system.home"
+            ]
+          },
+          {
+            // hiddify:// and bigt:// deep links; keep in step with app_links on the Dart side.
+            "entities": [
+              "entity.system.browsable"
+            ],
+            "actions": [
+              "ohos.want.action.viewData"
+            ],
+            "uris": [
+              { "scheme": "hiddify" },
+              { "scheme": "bigt" }
+            ]
+          }
+        ]
+      }
+    ],
+    "extensionAbilities": [
+      {
+        // The tunnel. "type": "vpn" is what lets startVpnExtensionAbility find it; if DevEco
+        // rejects the value, add "vpn" to the extension type enum in the SDK's
+        // toolchains/modulecheck/module.json and restart the IDE (known tooling gap).
+        "name": "HiddifyVpnExtAbility",
+        "srcEntry": "./ets/vpnext/HiddifyVpnExtensionAbility.ets",
+        "type": "vpn",
+        "exported": false
+      }
+    ],
+    "requestPermissions": [
+      {"name" :  "ohos.permission.INTERNET"},
+      {"name" :  "ohos.permission.GET_NETWORK_INFO"},
+      {"name" :  "ohos.permission.KEEP_BACKGROUND_RUNNING"}
+    ]
+  }
+}

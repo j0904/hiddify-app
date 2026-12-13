@@ -15,6 +15,9 @@ migration:
     - platform: root
       create_revision: ef1af02aead6fe2414f3aafa5a61087b610e1332
       base_revision: ef1af02aead6fe2414f3aafa5a61087b610e1332
+    - platform: ohos
+      create_revision: 2b4db40f5446774e27beec536880ad15fe1b7ff3
+      base_revision: 2b4db40f5446774e27beec536880ad15fe1b7ff3
     - platform: android
       create_revision: ef1af02aead6fe2414f3aafa5a61087b610e1332
       base_revision: ef1af02aead6fe2414f3aafa5a61087b610e1332

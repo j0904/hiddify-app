@@ -9,6 +9,7 @@ import 'package:hiddify/core/db/db.dart';
 import 'package:hiddify/core/db/db_error_prompt.dart';
 import 'package:hiddify/core/db/db_recovery.dart';
 import 'package:hiddify/core/db/provider/db_providers.dart';
+import 'package:hiddify/core/db/sqlite_ohos.dart';
 import 'package:hiddify/core/directories/directories_provider.dart';
 import 'package:hiddify/core/localization/locale_preferences.dart';
 import 'package:hiddify/core/localization/translations.dart';
@@ -41,6 +42,8 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> lazyBootstrap(WidgetsBinding widgetsBinding, Environment env) async {
   NativeSplash.preserve(widgetsBinding);
+  // HarmonyOS is not a platform package:sqlite3 knows; point it at the bundled library first.
+  configureSqliteForOhos();
   // phase 1 — console and the in-memory history, before the folders are known
   logStart();
   FlutterError.onError = Logger.logFlutterError;

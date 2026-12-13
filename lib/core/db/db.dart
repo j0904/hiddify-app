@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:hiddify/core/db/converters/duration_converter.dart';
 import 'package:hiddify/core/db/db.steps.dart';
@@ -8,6 +9,7 @@ import 'package:hiddify/core/directories/directories_provider.dart';
 import 'package:hiddify/features/app_based_routing/model/per_app_proxy_mode.dart';
 import 'package:hiddify/features/profile/model/profile_entity.dart';
 import 'package:hiddify/utils/custom_loggers.dart';
+import 'package:path/path.dart' as p;
 
 part 'db.g.dart';
 
@@ -36,13 +38,21 @@ class Db extends _$Db with InfraLogger {
   static const _name = "db";
 
   static QueryExecutor _openConnection() {
-    return LazyDatabase(
-      () => driftDatabase(
+    return LazyDatabase(() async {
+      // HarmonyOS: drift_flutter opens the database in a background isolate, and package:sqlite3
+      // loads its library per isolate — the ohos override set at startup does not exist there, and
+      // the loader throws "Unsupported platform: ohos". Opening in this isolate keeps the override
+      // in scope; it costs the UI thread the query time until drift exposes an isolate setup hook.
+      if (Platform.operatingSystem == 'ohos') {
+        final directory = await AppDirectories.getDatabaseDirectory();
+        return NativeDatabase(File(p.join(directory.path, '$_name.sqlite')));
+      }
+      return driftDatabase(
         name: _name,
         native: const DriftNativeOptions(databaseDirectory: AppDirectories.getDatabaseDirectory),
         web: DriftWebOptions(sqlite3Wasm: Uri.parse('sqlite3.wasm'), driftWorker: Uri.parse('drift_worker.js')),
-      ),
-    );
+      );
+    });
   }
 
   @override

@@ -46,7 +46,8 @@ enum BuiltinRule {
     systemDirect => switch (defaultTargetPlatform) {
       TargetPlatform.iOS || TargetPlatform.macOS => t.pages.settings.routing.builtinRules.systemDirect.apple,
       TargetPlatform.windows => t.pages.settings.routing.builtinRules.systemDirect.microsoft,
-      TargetPlatform.android || TargetPlatform.fuchsia => t.pages.settings.routing.builtinRules.systemDirect.android,
+      TargetPlatform.android || TargetPlatform.fuchsia || TargetPlatform.ohos =>
+        t.pages.settings.routing.builtinRules.systemDirect.android,
       TargetPlatform.linux => t.pages.settings.routing.builtinRules.systemDirect.linux,
     },
     blockAds => t.pages.settings.routing.builtinRules.blockAds,
@@ -112,7 +113,7 @@ enum BuiltinRule {
         ],
       ),
       // Google Play is left out: it refuses some countries' addresses, so it only works through the proxy there.
-      TargetPlatform.android || TargetPlatform.fuchsia => Rule(
+      TargetPlatform.android || TargetPlatform.fuchsia || TargetPlatform.ohos => Rule(
         outbound: Outbound.direct,
         ruleSets: ['$_geositeUrl/geosite-android.srs', '$_geositeUrl/geosite-googlefcm.srs'],
         domainSuffixes: ['android.com', 'mtalk.google.com'],

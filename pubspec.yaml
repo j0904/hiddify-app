@@ -4,12 +4,13 @@ publish_to: "none"
 version: 5.9.18+50918
 
 environment:
-  sdk: ^3.10.4
+  # OpenHarmony fork tops out at Flutter 3.35.7 / Dart 3.9.x (docs/ohos/PORT.md §4)
+  sdk: ^3.9.0
   # ! IMPORTANT !
   # This SDK version is strictly required and must not be removed.
   # It is parsed/grep-ed by Makefile and Dockerfile to configure the build environment.
   # Ensure this matches the target Flutter version.
-  flutter: ^3.38.5
+  flutter: ">=3.35.0 <3.36.0"
   
 dependencies:
   flutter:
@@ -159,6 +160,11 @@ dependency_overrides:
   # PR #166 (drive(CurveTween)); drop the override once a release carries it.
   flutter_animate:
     path: third_party/flutter_animate
+  # The OpenHarmony fork adds TargetPlatform.ohos, which makes accessibility_tools' exhaustive
+  # TargetPlatform switch fail to compile. third_party is 2.3.0 with that one case added; drop the
+  # override when upstream handles the new enum value.
+  accessibility_tools:
+    path: third_party/accessibility_tools
 
 flutter:
   uses-material-design: true

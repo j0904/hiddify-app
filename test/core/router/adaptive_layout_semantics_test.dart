@@ -1,4 +1,3 @@
-import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -81,7 +80,7 @@ void main() {
       expect(destination(title), findsOne, reason: '$title is missing from the semantics tree');
     }
     final selected = destination('Home').evaluate().single;
-    expect(selected.getSemanticsData().flagsCollection.isSelected, Tristate.isTrue);
+    expect(selected.getSemanticsData().flagsCollection.isSelected, true);
     // the page content stays reachable too
     expect(find.semantics.byLabel('page /home'), findsOne);
     handle.dispose();
@@ -94,7 +93,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(destination('Settings'), findsOne);
-    expect(destination('Settings').evaluate().single.getSemanticsData().flagsCollection.isSelected, Tristate.isTrue);
+    expect(destination('Settings').evaluate().single.getSemanticsData().flagsCollection.isSelected, true);
     expect(find.semantics.byLabel('sub page'), findsOne);
     handle.dispose();
   });

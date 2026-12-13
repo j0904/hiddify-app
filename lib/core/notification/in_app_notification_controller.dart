@@ -123,8 +123,10 @@ void showAppSnackBar(
         // takes only one of them. On a phone it clears the 80 high bottom bar by 12.
         margin: EdgeInsets.fromLTRB(side, 0, side, Breakpoint(messenger.context).isMobile() ? 92 : 16),
         action: action == null ? null : SnackBarAction(label: action.label, onPressed: action.onPressed),
-        // the timer above closes it: SnackBar's own can't stop while the pointer is on it
-        persist: true,
+        // the timer above closes it: SnackBar's own can't stop while the pointer is on it.
+        // Flutter 3.36 spells that `persist: true`; on the 3.35 OpenHarmony fork the only way to keep
+        // the SnackBar's timer out of the way is to push it past ours (docs/ohos/PORT.md §4).
+        duration: const Duration(hours: 1),
       ),
     );
 }

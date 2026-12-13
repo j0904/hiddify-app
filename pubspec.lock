@@ -12,10 +12,9 @@ packages:
   accessibility_tools:
     dependency: "direct main"
     description:
-      name: accessibility_tools
-      sha256: b49df78d786610d642f16787a84da737bcc4dd18533a9cb41cb35eb5ceee5e4c
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/accessibility_tools"
+      relative: true
+    source: path
     version: "2.3.0"
   analyzer:
     dependency: transitive
@@ -775,14 +774,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "16.2.4"
-  google_cloud:
-    dependency: transitive
-    description:
-      name: google_cloud
-      sha256: b385e20726ef5315d302c5933bfb728103116c5be2d3d17094b01a82da538c1f
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.5.0"
   google_identity_services_web:
     dependency: transitive
     description:
@@ -795,10 +786,10 @@ packages:
     dependency: transitive
     description:
       name: googleapis_auth
-      sha256: "2a8895c3885197f96bb2fd91ee0ae77b53ff3874c7b1f1eadb6566248e880958"
+      sha256: b81fe352cc4a330b3710d2b7ad258d9bcef6f909bb759b306bf42973a7d046db
       url: "https://pub.dev"
     source: hosted
-    version: "2.3.1"
+    version: "2.0.0"
   graphs:
     dependency: transitive
     description:
@@ -1091,10 +1082,10 @@ packages:
     dependency: "direct main"
     description:
       name: meta
-      sha256: "23f08335362185a5ea2ad3a4e597f1375e78bce8a040df5c600c8d3552ef2394"
+      sha256: e3641ec5d63ebf0d9b41bd43201a66e3fc79a65db5f61fc181f04cd27aab950c
       url: "https://pub.dev"
     source: hosted
-    version: "1.17.0"
+    version: "1.16.0"
   mime:
     dependency: transitive
     description:
@@ -1792,10 +1783,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: ab2726c1a94d3176a45960b6234466ec367179b87dd74f1611adb1f3b5fb9d55
+      sha256: "522f00f556e73044315fa4585ec3270f1808a4b186c936e612cab0b565ff1e00"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.7"
+    version: "0.7.6"
   text_scroll:
     dependency: "direct main"
     description:
@@ -2101,5 +2092,5 @@ packages:
     source: hosted
     version: "2.2.2"
 sdks:
-  dart: ">=3.10.4 <3.12.0-z"
-  flutter: ">=3.38.5 <4.0.0"
+  dart: ">=3.9.0 <3.12.0-z"
+  flutter: ">=3.35.0 <3.36.0"
