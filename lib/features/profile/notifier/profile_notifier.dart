@@ -280,7 +280,12 @@ class FreeProfilesNotifier extends _$FreeProfilesNotifier with AppLogger {
 
     try {
       final res = await httpClient.get(url);
-      if (res.statusCode == 200) return _parse(res.data.toString());
+      if (res.statusCode == 200) {
+        // dio decodes an application/json body into a Map, and Map.toString() is not JSON:
+        // the s3.bigt.ai catalog is served as application/json, the GitHub one as text/plain.
+        final data = res.data;
+        return _parse(data is String ? data : jsonEncode(data));
+      }
       loggy.error('download of the free profiles failed: $url HTTP ${res.statusCode}');
     } catch (e, st) {
       loggy.error('download of the free profiles failed: $url', e, st);

@@ -71,6 +71,13 @@ class HiddifyCoreService with InfraLogger {
 
   TaskEither<String, Unit> validateConfigByPath(String path, String tempPath, bool debug) {
     return TaskEither(() async {
+      // The core parses the config. Where it is not there (HarmonyOS before the Go core loads),
+      // the profile is stored unvalidated rather than failing the whole add with a
+      // LateInitializationError on fgClient; connecting still needs the core, and says so.
+      if (!core.isInitialized()) {
+        loggy.warning("core is not initialized: profile stored without config validation");
+        return right(unit);
+      }
       try {
         final response = await core.fgClient.parse(ParseRequest(tempPath: tempPath, configPath: path, debug: false));
         if (response.responseCode != ResponseCode.OK) return left("${response.responseCode} ${response.message}");
@@ -139,6 +146,10 @@ class HiddifyCoreService with InfraLogger {
   TaskEither<String, Unit> changeOptions(SingboxConfigOption options) {
     return TaskEither(() async {
       loggy.debug("changing options");
+      if (!core.isInitialized()) {
+        loggy.warning("core is not initialized: settings not applied to it");
+        return right(unit);
+      }
       // latestOptions = options;
       try {
         if (core.managesLifecycle) {
