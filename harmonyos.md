@@ -276,7 +276,14 @@ Checked with both toolchains: `flutter pub get`, `flutter analyze` (0 errors, 0 
 `flutter test` (549 passing) on Flutter 3.38.5 / Dart 3.10.4, and the same analysis clean on
 `3.35.8-ohos` / Dart 3.9.2.
 
-## 12. References
+## 12. Publishing to AppGallery
+
+Not just a build: Huawei restricts VPN/proxy distribution (the Chinese mainland requires a licence and
+app filing), and this app's licence forbids store publication under a Hiddify-like name. The
+step-by-step — release certificate and profile, the `.app` package AppGallery accepts, the listing —
+is in [docs/ohos/PUBLISH.md](docs/ohos/PUBLISH.md).
+
+## 13. References
 
 * Plan, milestones and every wall hit: [docs/ohos/PORT.md](docs/ohos/PORT.md)
 * Device workflow (`hdc`, signing, hilog): [docs/ohos/HDC.md](docs/ohos/HDC.md)
