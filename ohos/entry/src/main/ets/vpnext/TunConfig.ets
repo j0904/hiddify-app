@@ -14,6 +14,7 @@
 
 import { vpnExtension } from '@kit.NetworkKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const TAG = 'Hiddify/Tun';
 const DOMAIN = 0x0000;
@@ -92,7 +93,16 @@ export class TunConfig {
     return TunConfig.fromOptions({});
   }
 
-  static fromOptions(options: TunOptions): vpnExtension.VpnConfig {
+  /**
+   * Ranges that must never enter the tunnel. The LAN ones keep local devices (and `hdc` over Wi-Fi)
+   * reachable; the proxy endpoints are added by the caller, because the core's own dial has to leave
+   * through the physical network and per-socket protect() is asynchronous on HarmonyOS.
+   */
+  static readonly bypassCidrs: string[] = [
+    '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8', '169.254.0.0/16',
+  ];
+
+  static fromOptions(options: TunOptions, excludedCidrs: string[] = []): vpnExtension.VpnConfig {
     const addresses: vpnExtension.LinkAddress[] = [];
     const inet4 = options.inet4Address ?? ['172.19.0.1/30'];
     const inet6 = options.inet6Address ?? [];
@@ -114,6 +124,21 @@ export class TunConfig {
       routes.push(defaultRoute(1, false));
       if (inet6.length > 0) {
         routes.push(defaultRoute(2, false));
+      }
+      for (const cidr of [...TunConfig.bypassCidrs, ...excludedCidrs]) {
+        const parsed = parsePrefix(cidr);
+        if (parsed === null) continue;
+        routes.push({
+          interface: TUN_NAME,
+          destination: {
+            address: { address: parsed.address, family: familyOf(parsed.address) },
+            prefixLength: parsed.prefix,
+          },
+          gateway: { address: parsed.address, family: familyOf(parsed.address) },
+          hasGateway: false,
+          isDefaultRoute: false,
+          isExcludedRoute: true,
+        });
       }
     }
 
@@ -180,8 +205,14 @@ export class Tunnel {
    * tunnel; this is synchronous in effect and covers every socket the core will open.
    */
   async protectProcess(): Promise<void> {
-    await this.connection.protectProcessNet();
-    hilog.info(DOMAIN, TAG, 'process network protected');
+    try {
+      await this.connection.protectProcessNet();
+      hilog.info(DOMAIN, TAG, 'PROTECT-PROCESS ok');
+    } catch (error) {
+      const failure = error as BusinessError;
+      hilog.error(DOMAIN, TAG, 'PROTECT-PROCESS failed: %{public}s %{public}s',
+        String(failure.code), failure.message ?? String(error));
+    }
   }
 
   async destroy(): Promise<void> {

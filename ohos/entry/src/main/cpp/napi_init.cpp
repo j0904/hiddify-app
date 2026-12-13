@@ -108,7 +108,10 @@ void HostProtect(int fd) {
     return;
   }
   *payload = fd;
-  if (napi_call_threadsafe_function(g_protect_tsfn, payload, napi_tsfn_nonblocking) != napi_ok) {
+  // Blocking: the core is about to connect() this fd, and an unprotected socket is routed back
+  // into the tunnel it just created. Waiting until ArkTS has issued the protect is the difference
+  // between a working proxy and "connection reset by peer".
+  if (napi_call_threadsafe_function(g_protect_tsfn, payload, napi_tsfn_blocking) != napi_ok) {
     std::free(payload);
   }
 }

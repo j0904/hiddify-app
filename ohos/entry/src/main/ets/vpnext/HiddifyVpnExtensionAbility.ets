@@ -70,16 +70,18 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
     this.tunnel = tunnel;
 
     // 1. The interface exists before the core, because the core is handed the fd, not the config.
-    const fd = await tunnel.create(TunConfig.defaults());
+    //    The proxy endpoints are excluded from the tunnel up front: the core dials them from this
+    //    same process, and a dial that enters the tunnel cannot reach anything.
+    const fd = await tunnel.create(TunConfig.fromOptions({}, this.proxyEndpointCidrs()));
 
     // 2. The core: sockets it opens bypass the tunnel, its log lines reach the screen.
     CoreHost.registerHost(
       (socketFd: number) => {
-        tunnel.protect(socketFd)
-          .then(() => hilog.info(DOMAIN, TAG, 'protect(%{public}d) ok', socketFd))
-          .catch((error: BusinessError) => {
-            hilog.error(DOMAIN, TAG, 'protect(%{public}d) failed: %{public}s', socketFd, JSON.stringify(error));
-          });
+        // Issued synchronously for the caller: the core waits for this callback to return before
+        // it connects the socket.
+        tunnel.protect(socketFd).catch((error: BusinessError) => {
+          hilog.error(DOMAIN, TAG, 'protect(%{public}d) failed: %{public}s', socketFd, JSON.stringify(error));
+        });
       },
       (line: string) => {
         hilog.info(DOMAIN, TAG, '%{public}s', line);
@@ -113,6 +115,34 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
     this.started = true;
     ServiceState.get().setStatus(CoreStatus.Started);
     hilog.info(DOMAIN, TAG, 'tunnel up with profile %{public}s', params.profileName);
+  }
+
+  /**
+   * The proxy servers from the config the core generated, as /32 routes excluded from the tunnel.
+   * Read before the tunnel exists, because routes are fixed at creation.
+   */
+  private proxyEndpointCidrs(): string[] {
+    const cidrs: string[] = [];
+    try {
+      const path = `${this.context.filesDir}/support/data/current-config.json`;
+      const config = JSON.parse(fileIo.readTextSync(path)) as Record<string, Object>;
+      const outbounds = config['outbounds'] as Array<Record<string, Object>>;
+      if (outbounds === undefined) return cidrs;
+      for (const outbound of outbounds) {
+        const server = outbound['server'] as string;
+        if (server === undefined || server.length === 0) continue;
+        // Only literals: a hostname is resolved by the core, and its addresses are not known here.
+        if (/^[0-9.]+$/.test(server)) {
+          cidrs.push(`${server}/32`);
+        } else if (server.indexOf(':') >= 0) {
+          cidrs.push(`${server}/128`);
+        }
+      }
+      hilog.info(DOMAIN, TAG, 'excluded %{public}d proxy endpoints from the tunnel', cidrs.length);
+    } catch (error) {
+      hilog.warn(DOMAIN, TAG, 'no proxy endpoints to exclude: %{public}s', JSON.stringify(error));
+    }
+    return cidrs;
   }
 
   /** Hands the core the interface traffic leaves through, which only ArkTS can ask for. */
