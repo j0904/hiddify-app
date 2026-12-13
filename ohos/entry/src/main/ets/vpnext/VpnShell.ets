@@ -87,7 +87,17 @@ export class VpnShell {
       abilityName: VPN_EXTENSION_ABILITY,
     };
     // Only the app that started an extension may stop it, and the user must have trusted it.
-    await vpnExtension.stopVpnExtensionAbility(want);
+    // The promise is not guaranteed to settle (the extension may already be gone), and the Dart
+    // side waits on this call with no timeout, which left the UI on "Disconnecting…" forever.
+    await Promise.race<void>([
+      vpnExtension.stopVpnExtensionAbility(want),
+      new Promise<void>((resolve: () => void) => {
+        setTimeout(() => {
+          hilog.warn(DOMAIN, TAG, 'stop did not settle in 5 s; treating the extension as gone');
+          resolve();
+        }, 5000);
+      }),
+    ]);
     hilog.info(DOMAIN, TAG, 'extension stop requested');
   }
 

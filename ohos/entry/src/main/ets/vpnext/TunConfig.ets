@@ -102,7 +102,7 @@ export class TunConfig {
     '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8', '169.254.0.0/16',
   ];
 
-  static fromOptions(options: TunOptions, excludedCidrs: string[] = []): vpnExtension.VpnConfig {
+  static fromOptions(options: TunOptions, excludedCidrs: string[] = [], selfPackage: string = ''): vpnExtension.VpnConfig {
     const addresses: vpnExtension.LinkAddress[] = [];
     const inet4 = options.inet4Address ?? ['172.19.0.1/30'];
     const inet6 = options.inet6Address ?? [];
@@ -160,7 +160,14 @@ export class TunConfig {
     // config. Android's per-app proxy has the same include/exclude split, so only one is ever
     // filled by the core (see VPNService.kt addIncludePackage/addExcludePackage).
     const include = options.includePackage ?? [];
-    const exclude = options.excludePackage ?? [];
+    const exclude = [...(options.excludePackage ?? [])];
+    // The core runs in this app's own process: if the tunnel captures its sockets, the dial to the
+    // proxy goes into the tunnel and cannot leave. Android excludes its own package for the same
+    // reason (VPNService.addExcludePackage(builder, packageName)); per-fd protect() cannot do it
+    // here because the ArkTS call is asynchronous and races the connect.
+    if (selfPackage.length > 0 && !exclude.includes(selfPackage)) {
+      exclude.push(selfPackage);
+    }
     if (include.length > 0) {
       config.trustedApplications = include;
     } else if (exclude.length > 0) {

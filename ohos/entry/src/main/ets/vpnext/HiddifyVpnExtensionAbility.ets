@@ -16,7 +16,7 @@
 
 import { VpnExtensionAbility } from '@kit.NetworkKit';
 import { vpnExtension } from '@kit.NetworkKit';
-import { Want } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { connection } from '@kit.NetworkKit';
@@ -33,6 +33,9 @@ const DOMAIN = 0x0000;
 export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
   private tunnel: Tunnel | null = null;
   private started: boolean = false;
+  // A stop can arrive while bringUp is still awaiting; without this the core would be started
+  // after the teardown that already ran, leaving a tunnel nobody is tracking.
+  private destroyed: boolean = false;
 
   onCreate(want: Want): void {
     hilog.info(DOMAIN, TAG, 'onCreate');
@@ -58,6 +61,7 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
 
   onDestroy(): void {
     hilog.info(DOMAIN, TAG, 'onDestroy');
+    this.destroyed = true;
     this.tearDown().catch((error: Error) => {
       hilog.error(DOMAIN, TAG, 'teardown: %{public}s', error.message);
     });
@@ -72,7 +76,14 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
     // 1. The interface exists before the core, because the core is handed the fd, not the config.
     //    The proxy endpoints are excluded from the tunnel up front: the core dials them from this
     //    same process, and a dial that enters the tunnel cannot reach anything.
-    const fd = await tunnel.create(TunConfig.fromOptions({}, this.proxyEndpointCidrs()));
+    const selfPackage = bundleManager
+      .getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT).name;
+    const fd = await tunnel.create(TunConfig.fromOptions({}, this.proxyEndpointCidrs(), selfPackage));
+    if (this.destroyed) {
+      hilog.info(DOMAIN, TAG, 'stopped while creating the tunnel');
+      await this.tearDown();
+      return;
+    }
 
     // 2. The core: sockets it opens bypass the tunnel, its log lines reach the screen.
     CoreHost.registerHost(
@@ -106,6 +117,11 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
       configPath: params.configPath,
       profileName: params.profileName,
     };
+    if (this.destroyed) {
+      hilog.info(DOMAIN, TAG, 'stopped before the core started');
+      await this.tearDown();
+      return;
+    }
     const startError = CoreHost.start(startOptions);
     if (startError.length > 0) {
       await this.failAndTearDown(CoreAlert.StartService, startError);
