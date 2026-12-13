@@ -43,13 +43,7 @@ enum BuiltinRule {
 
   String present(Translations t, Region region) => switch (this) {
     bypassLan => t.pages.settings.routing.builtinRules.bypassLan,
-    systemDirect => switch (defaultTargetPlatform) {
-      TargetPlatform.iOS || TargetPlatform.macOS => t.pages.settings.routing.builtinRules.systemDirect.apple,
-      TargetPlatform.windows => t.pages.settings.routing.builtinRules.systemDirect.microsoft,
-      TargetPlatform.android || TargetPlatform.fuchsia || TargetPlatform.ohos =>
-        t.pages.settings.routing.builtinRules.systemDirect.android,
-      TargetPlatform.linux => t.pages.settings.routing.builtinRules.systemDirect.linux,
-    },
+    systemDirect => _systemDirectLabel(t, defaultTargetPlatform),
     blockAds => t.pages.settings.routing.builtinRules.blockAds,
     bypassRegion => t.pages.settings.routing.builtinRules.bypassRegion(region: region.presentName(t)),
   };
@@ -76,66 +70,7 @@ enum BuiltinRule {
     // The system's own services (updates, app store, push, cloud sync) are not filtered and move a lot of
     // data, so they go direct instead of through the proxy. The rule set carries the full list; the suffixes
     // cover the main services until it is downloaded, and if it never is.
-    systemDirect => switch (defaultTargetPlatform) {
-      TargetPlatform.iOS || TargetPlatform.macOS => Rule(
-        outbound: Outbound.direct,
-        ruleSets: ['$_geositeUrl/geosite-apple.srs'],
-        domainSuffixes: [
-          'apple.com',
-          'icloud.com',
-          'icloud-content.com',
-          'apple-dns.net',
-          'cdn-apple.com',
-          'mzstatic.com',
-          'aaplimg.com',
-          'itunes.com',
-          'apple-cloudkit.com',
-          'apple-mapkit.com',
-          'testflight.apple.com',
-        ],
-      ),
-      TargetPlatform.windows => Rule(
-        outbound: Outbound.direct,
-        ruleSets: ['$_geositeUrl/geosite-microsoft.srs'],
-        domainSuffixes: [
-          'microsoft.com',
-          'windows.com',
-          'windows.net',
-          'windowsupdate.com',
-          'msftconnecttest.com',
-          'msftncsi.com',
-          'live.com',
-          'office.com',
-          'office.net',
-          'microsoftonline.com',
-          'onedrive.com',
-          'msedge.net',
-        ],
-      ),
-      // Google Play is left out: it refuses some countries' addresses, so it only works through the proxy there.
-      TargetPlatform.android || TargetPlatform.fuchsia || TargetPlatform.ohos => Rule(
-        outbound: Outbound.direct,
-        ruleSets: ['$_geositeUrl/geosite-android.srs', '$_geositeUrl/geosite-googlefcm.srs'],
-        domainSuffixes: ['android.com', 'mtalk.google.com'],
-      ),
-      TargetPlatform.linux => Rule(
-        outbound: Outbound.direct,
-        ruleSets: [
-          '$_geositeUrl/geosite-ubuntu.srs',
-          '$_geositeUrl/geosite-debian.srs',
-          '$_geositeUrl/geosite-fedora.srs',
-          '$_geositeUrl/geosite-archlinux.srs',
-        ],
-        domainSuffixes: [
-          'ubuntu.com',
-          'debian.org',
-          'fedoraproject.org',
-          'archlinux.org',
-          'flathub.org',
-          'snapcraft.io',
-        ],
-      ),
-    },
+    systemDirect => _systemDirectRule(defaultTargetPlatform),
     blockAds => Rule(
       outbound: Outbound.block,
       ruleSets: [
@@ -383,4 +318,93 @@ class RulesNotifier extends _$RulesNotifier with AppLogger {
     }
     return rules;
   }
+}
+
+/// The direct rule for the platform's own services.
+///
+/// Written with ifs, not a switch over TargetPlatform: the OpenHarmony fork adds
+/// TargetPlatform.ohos, so a switch needs a case that stock Flutter then reports as unreachable
+/// (and without it the fork's analyzer reports a missing case). HarmonyOS gets the Android set,
+/// the closest one that exists.
+Rule _systemDirectRule(TargetPlatform platform) {
+  if (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS) {
+    return Rule(
+      outbound: Outbound.direct,
+      ruleSets: ['$_geositeUrl/geosite-apple.srs'],
+      domainSuffixes: [
+        'apple.com',
+        'icloud.com',
+        'icloud-content.com',
+        'apple-dns.net',
+        'cdn-apple.com',
+        'mzstatic.com',
+        'aaplimg.com',
+        'itunes.com',
+        'apple-cloudkit.com',
+        'apple-mapkit.com',
+        'testflight.apple.com',
+      ],
+    );
+  }
+  if (platform == TargetPlatform.windows) {
+    return Rule(
+      outbound: Outbound.direct,
+      ruleSets: ['$_geositeUrl/geosite-microsoft.srs'],
+      domainSuffixes: [
+        'microsoft.com',
+        'windows.com',
+        'windows.net',
+        'windowsupdate.com',
+        'msftconnecttest.com',
+        'msftncsi.com',
+        'live.com',
+        'office.com',
+        'office.net',
+        'microsoftonline.com',
+        'onedrive.com',
+        'msedge.net',
+      ],
+    );
+  }
+  if (platform == TargetPlatform.linux) {
+    return Rule(
+      outbound: Outbound.direct,
+      ruleSets: [
+        '$_geositeUrl/geosite-ubuntu.srs',
+        '$_geositeUrl/geosite-debian.srs',
+        '$_geositeUrl/geosite-fedora.srs',
+        '$_geositeUrl/geosite-archlinux.srs',
+      ],
+      domainSuffixes: [
+        'ubuntu.com',
+        'debian.org',
+        'fedoraproject.org',
+        'archlinux.org',
+        'flathub.org',
+        'snapcraft.io',
+      ],
+    );
+  }
+  // Google Play is left out: it refuses some countries' addresses, so it only works through the proxy there.
+  // android, fuchsia, ohos, and anything new
+  return Rule(
+    outbound: Outbound.direct,
+    ruleSets: ['$_geositeUrl/geosite-android.srs', '$_geositeUrl/geosite-googlefcm.srs'],
+    domainSuffixes: ['android.com', 'mtalk.google.com'],
+  );
+}
+
+/// Same reasoning as [_systemDirectRule]: ifs instead of a switch, so both Flutter versions accept
+/// it and HarmonyOS gets the Android wording.
+String _systemDirectLabel(Translations t, TargetPlatform platform) {
+  if (platform == TargetPlatform.iOS || platform == TargetPlatform.macOS) {
+    return t.pages.settings.routing.builtinRules.systemDirect.apple;
+  }
+  if (platform == TargetPlatform.windows) {
+    return t.pages.settings.routing.builtinRules.systemDirect.microsoft;
+  }
+  if (platform == TargetPlatform.linux) {
+    return t.pages.settings.routing.builtinRules.systemDirect.linux;
+  }
+  return t.pages.settings.routing.builtinRules.systemDirect.android;
 }

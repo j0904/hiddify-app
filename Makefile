@@ -187,7 +187,8 @@ android-aab-install-deps: android-install-deps
 # loads the package list from linux_deps.list
 LINUX_DEPS = $(shell grep -vE '^\s*#|^\s*$$' linux_deps.list)
 # reads the Flutter version from pubspec.yaml
-REQUIRED_VER = $(shell sed -n '/environment:/,/flutter:/ s/.*flutter:[[:space:]]*//p' pubspec.yaml | tr -d " '^\"")
+# The exact SDK to check out; environment.flutter is a range so the OpenHarmony fork also resolves.
+REQUIRED_VER = $(shell sed -n 's/.*flutter-version:[[:space:]]*//p' pubspec.yaml | tr -d " '\"")
 
 linux-amd64-install-deps:linux-install-deps
 linux-amd64-musl-install-deps:linux-install-deps

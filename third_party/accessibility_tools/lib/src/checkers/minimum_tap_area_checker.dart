@@ -47,10 +47,10 @@ class MinimumTapAreas {
       case TargetPlatform.android:
       case TargetPlatform.iOS:
       case TargetPlatform.fuchsia:
-      // HarmonyOS tablets and phones are touch-first: same minimum as the other mobile targets.
-      // This case is required by the OpenHarmony Flutter fork, which adds TargetPlatform.ohos and
-      // makes the switch non-exhaustive without it.
-      case TargetPlatform.ohos:
+        return mobile;
+      default:
+        // HarmonyOS (TargetPlatform.ohos exists only in the OpenHarmony fork) and any future
+        // platform: touch-first, so the mobile minimum.
         return mobile;
       case TargetPlatform.linux:
       case TargetPlatform.macOS:

@@ -10,7 +10,11 @@ environment:
   # This SDK version is strictly required and must not be removed.
   # It is parsed/grep-ed by Makefile and Dockerfile to configure the build environment.
   # Ensure this matches the target Flutter version.
-  flutter: ">=3.35.0 <3.36.0"
+  # 3.35 is the OpenHarmony fork, 3.38 the stable release Android/desktop build with; the range
+  # lets both resolve. The exact version CI and `make linux-flutter-sync` check out is the line
+  # below, which the Makefile greps.
+  flutter: ">=3.35.0 <3.39.0"
+  # flutter-version: 3.38.5
   
 dependencies:
   flutter:
