@@ -48,14 +48,14 @@ class MinimumTapAreas {
       case TargetPlatform.iOS:
       case TargetPlatform.fuchsia:
         return mobile;
-      default:
-        // HarmonyOS (TargetPlatform.ohos exists only in the OpenHarmony fork) and any future
-        // platform: touch-first, so the mobile minimum.
-        return mobile;
       case TargetPlatform.linux:
       case TargetPlatform.macOS:
       case TargetPlatform.windows:
         return desktop;
+      default:
+        // HarmonyOS (TargetPlatform.ohos exists only in the OpenHarmony fork) and any future
+        // platform: touch-first, so the mobile minimum.
+        return mobile;
     }
   }
 }
