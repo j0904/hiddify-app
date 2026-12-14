@@ -95,3 +95,6 @@ windows/sign.cer
 /ohos/entry/src/main/resources/rawfile/flutter_assets/
 *.hap
 *.har
+
+# deploy.happ.sh output (signed HAPs, metadata, HarmonyStore manifests)
+/out/

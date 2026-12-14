@@ -169,6 +169,21 @@ hdc shell pidof ai.bigt.hiddify
 `scripts/ohos/dev.sh` wraps the rest: `devices`, `install`, `start`, `stop`, `logs`, `vpn`, `net`,
 `uninstall`. [docs/ohos/HDC.md](docs/ohos/HDC.md) covers the device side in more detail.
 
+### Deploy script (HarmonyStore)
+
+`./deploy.happ.sh` packages the same flow for CI/local use: it reads the version from
+`pubspec.yaml`, patches `ohos/AppScope/app.json5` for the build, runs
+`flutter build hap --debug|--release --no-codesign --target-platform ohos-arm64`, signs with
+`~/hiddify-sign/` defaults (overridable via `KEYSTORE`, `KEY_ALIAS`, `KEY_PASSWORD`,
+`STORE_PASSWORD`, `APP_CERT`, `PROFILE`), verifies with `hap-sign-tool`, writes the HAP, provenance
+metadata and HarmonyStore manifest to `out/`, then imports it into `../harmonystore` with
+`npm --prefix server run import:app`. Use `--no-publish` to stop after the manifest, `--skip-build`
+to re-sign/reuse the existing unsigned HAP, `--harmonystore=DIR` for another store checkout, and
+`--install` to `hdc install` + launch on the connected device. Native libraries
+(`libhiddifycore.so`, `libhiddify_napi.so`, `libsqlite3.so`) must already be built in `ohos/`;
+`--release` requires a clean tree at the tag `v5.9.18`-style version unless
+`ALLOW_DIRTY_HAP=1` (local-only).
+
 ## 7. Verify it actually works
 
 The meaningful check is a request made **by another app** (the browser), because the app's own
