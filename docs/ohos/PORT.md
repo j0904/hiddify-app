@@ -253,7 +253,7 @@ The pieces that mattered, each found from device logs:
 | `query tun name: permission denied` | `TUNGETIFF` denied to the extension | platform states the name (`vpn-tun`) |
 | `no available network interface` | Go cannot enumerate interfaces here (`netlinkrib: permission denied`) | ArkTS reports the default interface + addresses; libbox resolves by name |
 | `connection reset` from `172.19.0.1` | the core's own sockets were captured by the tunnel | app package excluded (`blockedApplications`) + process protect |
-| stop never returned | `stopVpnExtensionAbility` promise may not settle | raced against a 5 s timer |
+| UI stuck on "Disconnecting…" with the tunnel still up | `stopVpnExtensionAbility` never settled when its Want omitted the start parameters, so `onDestroy` never ran; the plugin also published `Stopping` after the stop call | pass the same parameters in the stop Want and let the extension own `Stopping` → `Stopped` |
 
 Next things to try, in order: check `ip rule`/per-uid tables through the `netmanager` dumps
 (`hidumper -s NetConnManagerService`), confirm whether `isExcludedRoute` needs the gateway filled,

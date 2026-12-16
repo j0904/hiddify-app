@@ -36,6 +36,7 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
   // A stop can arrive while bringUp is still awaiting; without this the core would be started
   // after the teardown that already ran, leaving a tunnel nobody is tracking.
   private destroyed: boolean = false;
+  private tearDownPromise: Promise<void> | null = null;
 
   onCreate(want: Want): void {
     hilog.info(DOMAIN, TAG, 'onCreate');
@@ -195,6 +196,14 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
   }
 
   private async tearDown(): Promise<void> {
+    if (this.tearDownPromise !== null) {
+      return this.tearDownPromise;
+    }
+    this.tearDownPromise = this.doTeardown();
+    return this.tearDownPromise;
+  }
+
+  private async doTeardown(): Promise<void> {
     this.started = false;
     ServiceState.get().setStatus(CoreStatus.Stopping);
     try {
@@ -204,10 +213,11 @@ export default class HiddifyVpnExtensionAbility extends VpnExtensionAbility {
     }
     const tunnel = this.tunnel;
     this.tunnel = null;
-    if (tunnel !== null) {
-      await tunnel.destroy();
-    }
+    const destruction = tunnel === null ? Promise.resolve() : tunnel.destroy();
+    // onDestroy is synchronous and the system may end the :vpn process as soon as it returns.
+    // Publish Stopped before awaiting destroy() so the transition is not lost in that exit.
     ServiceState.get().setStatus(CoreStatus.Stopped);
+    await destruction;
   }
 
   private fail(alert: CoreAlert, message: string): void {

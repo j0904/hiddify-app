@@ -221,7 +221,9 @@ export default class HiddifyPlugin implements FlutterPlugin, MethodCallHandler {
   private onStop(result: MethodResult): void {
     VpnShell.stop()
       .then(() => {
-        ServiceState.get().setStatus(CoreStatus.Stopping);
+        // The extension owns the Stopping → Stopped transition. Publishing Stopping here raced
+        // ahead of the extension's Stopped event and left the UI on "Disconnecting…" forever
+        // even though the stop call had completed.
         result.success(true);
       })
       .catch((e: BusinessError) => {

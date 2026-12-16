@@ -81,23 +81,25 @@ export class VpnShell {
     if (context === null) {
       throw new Error('VpnShell.init was not called');
     }
+    const parameters: Record<string, Object> = {};
+    try {
+      const raw = fileIo.readTextSync(`${context.filesDir}/${VPN_START_PARAMS_FILE}`);
+      if (raw.length > 0) {
+        parameters['hiddify'] = raw;
+      }
+    } catch (error) {
+      hilog.warn(DOMAIN, TAG, 'no start parameters to mirror on stop: %{public}s', JSON.stringify(error));
+    }
     const want: Want = {
       deviceId: '',
       bundleName: context.abilityInfo.bundleName,
       abilityName: VPN_EXTENSION_ABILITY,
+      parameters,
     };
     // Only the app that started an extension may stop it, and the user must have trusted it.
-    // The promise is not guaranteed to settle (the extension may already be gone), and the Dart
-    // side waits on this call with no timeout, which left the UI on "Disconnecting…" forever.
-    await Promise.race<void>([
-      vpnExtension.stopVpnExtensionAbility(want),
-      new Promise<void>((resolve: () => void) => {
-        setTimeout(() => {
-          hilog.warn(DOMAIN, TAG, 'stop did not settle in 5 s; treating the extension as gone');
-          resolve();
-        }, 5000);
-      }),
-    ]);
+    // The stop Want must carry the same parameters as the start Want: without them HarmonyOS 7
+    // left this promise pending, onDestroy never ran, and the tunnel stayed up.
+    await vpnExtension.stopVpnExtensionAbility(want);
     hilog.info(DOMAIN, TAG, 'extension stop requested');
   }
 

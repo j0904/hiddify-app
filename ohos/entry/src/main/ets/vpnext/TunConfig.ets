@@ -225,8 +225,14 @@ export class Tunnel {
   async destroy(): Promise<void> {
     if (this.fd >= 0) {
       this.fd = -1;
-      this.connection.destroy();
-      hilog.info(DOMAIN, TAG, 'tun down');
+      try {
+        await this.connection.destroy();
+        hilog.info(DOMAIN, TAG, 'tun down');
+      } catch (error) {
+        const failure = error as BusinessError;
+        hilog.error(DOMAIN, TAG, 'tun destroy failed: %{public}s %{public}s',
+          String(failure.code), failure.message ?? String(error));
+      }
     }
   }
 }
