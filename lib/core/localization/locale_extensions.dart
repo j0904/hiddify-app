@@ -39,6 +39,7 @@ extension AppLocaleX on AppLocale {
     "hi" => "हिन्दी",
     "de" => "Deutsch",
     "it" => "Italiano",
+    "ja" => "日本語",
     _ => "Unknown",
   };
 
@@ -65,6 +66,7 @@ extension AppLocaleX on AppLocale {
     "hi" => "in",
     "hy" => "am",
     "it" => "it",
+    "ja" => "jp",
     "kk" => "kz",
     "ko" => "kr",
     "ky" => "kg",

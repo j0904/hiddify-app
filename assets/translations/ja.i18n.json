@@ -1,0 +1,1539 @@
+{
+    "common": {
+        "appTitle": "Hiddify",
+        "start": "開始",
+        "version": "バージョン",
+        "ok": "わかりました",
+        "cancel": "キャンセル",
+        "kContinue": "続行",
+        "undo": "元に戻す",
+        "showMore": "もっと見る",
+        "showLess": "表示を減らす",
+        "filter": "フィルター",
+        "all": "すべて",
+        "pause": "一時停止",
+        "resume": "再開",
+        "clear": "クリア",
+        "close": "閉じる",
+        "auto": "自動",
+        "manually": "手動で",
+        "name": "名前",
+        "url": "URL",
+        "add": "追加",
+        "clipboard": "クリップボード",
+        "addToClipboard": "クリップボードにコピー",
+        "qrCode": "QR コード",
+        "free": "無料",
+        "warp": "WARP",
+        "fragment": "フラグメント",
+        "help": "ヘルプ",
+        "save": "保存",
+        "update": "アップデート",
+        "pin": "ピン留め",
+        "unpin": "ピン留めを解除",
+        "share": "共有",
+        "edit": "編集",
+        "delete": "削除",
+        "discard": "破棄",
+        "import": "インポート",
+        "export": "エクスポート",
+        "later": "後で",
+        "ignore": "無視",
+        "quit": "終了",
+        "notSet": "未設定",
+        "hide": "隠す",
+        "exit": "終了",
+        "reset": "リセット",
+        "done": "完了",
+        "decline": "拒否",
+        "agree": "同意する",
+        "empty": "空",
+        "unknown": "不明",
+        "hidden": "非表示",
+        "timeout": "タイムアウト",
+        "sort": "並べ替え",
+        "dashboard": "ダッシュボード",
+        "disable": "オフにする",
+        "psiphon": "Psiphon",
+        "profile": "プロファイル",
+        "configuration": "設定",
+        "file": "ファイル",
+        "interval": {
+            "day": {
+                "zero": "",
+                "one": "$n 日",
+                "other": "$n 日"
+            },
+            "hour": {
+                "zero": "",
+                "one": "$n時間",
+                "other": "$n 時間"
+            }
+        },
+        "msg": {
+            "permission": {
+                "denied": "許可が拒否されました"
+            },
+            "export": {
+                "clipboard": {
+                    "success": "クリップボードにコピーされました",
+                    "failure": "クリップボードへのコピーに失敗しました",
+                    "contentTooLarge": "コンテンツが大きすぎます。代わりにファイルにエクスポートします。"
+                },
+                "file": {
+                    "success": "JSONファイルが作成されました",
+                    "failure": "ファイルの作成に失敗しました"
+                }
+            },
+            "import": {
+                "confirm": "インポートの確認",
+                "success": "インポートしました",
+                "failure": "インポートに失敗しました"
+            },
+            "autoSave": {
+                "success": "変更は自動的に保存されました"
+            }
+        }
+    },
+    "intro": {
+        "banner": "無制限のインターネットに必要なものすべて",
+        "termsAndPolicyCaution(rich)": "続行すると、${tap(@:pages.about.termsAndConditions)} に同意したことになります",
+        "info(rich)": "Hiddify の ❤️ で作られています。 ${tap_source(オープンソース)} および ${tap_license(ライセンス)}"
+    },
+    "pages": {
+        "home": {
+            "title": "ホーム",
+            "quickSettings": "クイック設定"
+        },
+        "proxies": {
+            "title": "プロキシ",
+            "sort": "プロキシの並べ替え",
+            "testDelay": "テストの遅延",
+            "empty": "利用可能なプロキシがありません",
+            "connectToSeeProxies": "接続してプロキシを確認する",
+            "loadFailed": "プロキシをロードできませんでした。タップして再試行します。",
+            "activeProxy": "アクティブなプロキシ",
+            "unknownIp": "不明なIP",
+            "checkingIp": "IPを確認中…",
+            "switchFailed": "このプロキシに切り替えることができませんでした。もう一度やり直してください。",
+            "notResponding": "応答しない",
+            "noneResponding": "プロキシが応答していません",
+            "deepSearch": {
+                "title": "検索を続けますか？",
+                "message": "${name} は数分間 (WARP エンドポイントまたは Psiphon ルート) を通過する方法を探しましたが、何も見つかりませんでした。詳細な検索は時間制限なく検索を続けます。数時間かかり、バッテリーと CPU を大量に消費する場合があります。",
+                "start": "ディープ検索",
+                "notNow": "今はしない",
+                "failed": "詳細な検索を開始できませんでした。"
+            },
+            "sortOptions": {
+                "unsorted": "デフォルト",
+                "name": "アルファベット順",
+                "delay": "遅延順",
+                "usage": "使用量順",
+                "upload": "アップロード速度別",
+                "download": "ダウンロード速度別"
+            },
+            "ipInfo": {
+                "address": "IPアドレス",
+                "country": "国",
+                "organization": "組織"
+            },
+            "delay": {
+                "result": "遅延: ${delay}ms",
+                "timeout": "遅延テストのタイムアウト",
+                "unavailable": "利用不可",
+                "testing": "遅延: テスト中…"
+            },
+            "status": {
+                "connecting": "接続中",
+                "registering": "登録中",
+                "failed": "失敗した",
+                "ready": "準備完了",
+                "searching": "検索中",
+                "reconnecting": "再接続中",
+                "resting": "スリープ中"
+            },
+            "signalStyle": "シグナルスタイル",
+            "keepTop": {
+                "picking": "$count の中で最速の $keep を見つけています…",
+                "pickingBody": "すべてのプロキシは 1 回テストされます。その後、最も速い人だけが起き続けます。",
+                "thenFastest": "テスト後、最速の $keep$where のみが実行を続けます。",
+                "thenWorking": "テスト後は、動作する$whereのみが動作し続けます。",
+                "thenAll": "テスト後、ones$where のみが実行を続けます。",
+                "inRegions": "$flagsで",
+                "pickingAnswering": "すべての $count をテストしています…",
+                "keptAnswering": "$n 動作プロキシ$where 実行",
+                "kept": "最速の $n が実行されています",
+                "keptFastest": "$n 最速の $where が実行されています",
+                "keptBody": "他の $paused はメモリ、バッテリー、データを節約するためにスリープ状態になっています。",
+                "showAll": "すべての $count を表示",
+                "big": "$count プロキシが実行されています",
+                "bigBody": "バッテリーとデータを節約するために、$keep のみを最速で実行し続けます。",
+                "keep": "最速の $keep 個を保持",
+                "change": "変更",
+                "chosen": "$n が選択したプロキシが実行されています",
+                "choose": "選択",
+                "restingShow": "$n スリープ状態のプロキシを表示する",
+                "restingHide": "スリープ中のプロキシを非表示にする",
+                "restingHint": "スリープ中のプロキシがロードされていません。いずれかをタップして起動します。ロードされ、テストされています。長押しすると固定されます。",
+                "restingTitle": "$n プロキシが昼寝中です",
+                "restingWhy": "最も速いものだけが起動状態を維持するため、デバイスの速度が維持され、バッテリーとデータが節約されます。それらのいずれかをタップして起動します。",
+                "retest": "もう一度テストしてください",
+                "retesting": "テスト中… 残り $n",
+                "fasterElsewhere": "他のリージョンの $n プロキシの方が高速です",
+                "anyRegion": "すべての地域を表示",
+                "running": "実行中",
+                "testing": "テスト中…",
+                "untested": "テストが残っています…",
+                "modeTop": "上位 $keep",
+                "modeWorking": "動作中のもののみ",
+                "modeChosen": "あなたが選んだもの",
+                "onlyAnswer": "上位の $keep · $n のみの回答",
+                "working": "動作中",
+                "failing": "動作していない"
+            },
+            "upload": {
+                "test": "アップロード速度をテストする",
+                "failed": "速度テストを開始できませんでした",
+                "hint": "タップ：アップロード速度・長押し：ダウンロード速度",
+                "hintBoth": "タップ：両方の速度・長押し：ダウンロード速度"
+            },
+            "speedTest": {
+                "title": "速度テスト",
+                "what": "何をテストするか",
+                "download": "ダウンロード",
+                "upload": "アップロード",
+                "amount": "プロキシごとの量",
+                "proxies": "テストするプロキシ",
+                "proxiesHint": "pingで最速",
+                "all": "全て",
+                "fastest": "$n最速",
+                "through": "$n MB ～ $count のそれぞれが最速",
+                "throughAll": "各 $count プロキシ経由の $n MB",
+                "throughEach": "各プロキシ経由の $n MB",
+                "start": "テスト開始",
+                "save": "保存",
+                "testDownload": "ダウンロード速度をテストする",
+                "both": "両方",
+                "bothWays": "下りと上り",
+                "amountHint": "多ければ多いほど正確です",
+                "clear": "保存済みの結果をクリア",
+                "cleared": "クリア済み",
+                "which": "どのプロキシ",
+                "shown": "表示 ($n)",
+                "chosen": "選択済み ($n)"
+            },
+            "single": {
+                "share": "共有",
+                "edit": "編集",
+                "shareTitle": "プロキシを共有",
+                "configHint": "このプロキシ単独と、このプロキシが接続する任意のプロキシ。 Hiddify は他の構成と同様にそれをインポートします。",
+                "editTitle": "新しいプロファイルとして編集する",
+                "editMsg": "「${name}」は、編集可能な新しいプロファイルにコピーされます。サブスクリプションは更新のたびにプロキシを置き換えるため、元のバージョンはそのまま残ります。",
+                "editConfirm": "コピーして編集",
+                "savedAsProfile": "新しいプロファイル「${name}」にコピーされました",
+                "failed": "このプロキシの構成を読み取れませんでした"
+            },
+            "insecure": {
+                "badge": "安全ではありません",
+                "title": "このプロキシは安全ではありません",
+                "plaintext": "このデバイスとプロキシ サーバー間のトラフィックは何も暗号化されません。TLS は使用されず、独自の暗号化もありません。ネットワーク、ISP、またはネットワークをフィルタリングしている人は、送受信する内容を読み取り、変更することができます。",
+                "noCipher": "このプロキシの暗号化はオフになり (メソッド「none」)、代わりに TLS は使用されません。ネットワーク、ISP、またはネットワークをフィルタリングしている人は、送受信する内容を読み取り、変更することができます。",
+                "weakCipher": "このプロキシは、途中で誰でも元に戻すことができる弱い方法 (table、rc4、xor など) でトラフィックをスクランブルするだけなので、読み取りや変更が可能です。",
+                "tlsInsecure": "このプロキシは、ピン留めされた証明書を使用せずに、安全でないモードで TLS を使用します。任意の証明書を受け入れるため、途中にいる誰もがサーバーの代わりになり、トラフィックを読み取ったり変更したりできます。",
+                "unknown": "コアは、このプロキシを安全ではない ($reason) としてマークしました。",
+                "advice": "HTTPS を使用するサイトは保護されたままですが、DNS やアクセスしたサイトを含むその他すべてが表示されます。 TLS、REALITY、または独自の暗号化を備えたプロキシを選択するか、プロバイダーに安全な構成を依頼してください。"
+            }
+        },
+        "profiles": {
+            "title": "プロファイル",
+            "add": "プロファイルを追加",
+            "fromPhone": {
+                "title": "スマートフォンから追加",
+                "scan": "スマートフォンのカメラでこのコードをスキャンし、サブスクリプション リンクを貼り付けて送信します。",
+                "sameNetwork": "スマートフォンとこのテレビは同じ Wi-Fi ネットワーク上にある必要があります。",
+                "noNetwork": "このテレビはローカル ネットワーク上にありません。 Wi-Fi に接続してスマートフォンからリンクを追加します。",
+                "locked": "間違ったコードが多すぎるため、これはロックされています。これを閉じて、再度開くと新しいコードが表示されます。",
+                "received": "スマートフォンから受信しました",
+                "from": "$addressから",
+                "page": {
+                    "title": "テレビの Hiddify に送信する",
+                    "intro": "リモコンで入力することなく、4 つの簡単な手順でテレビにサブスクリプションを追加できます。",
+                    "steps": {
+                        "network": {
+                            "title": "同じWi-Fiに参加する",
+                            "body": "スマートフォンとテレビが同じ Wi-Fi ネットワーク上にある必要があります。そうでない場合、このページはテレビにアクセスできません。"
+                        },
+                        "copy": {
+                            "title": "リンクをコピーする",
+                            "body": "プロバイダーからサブスクリプション リンク、またはプロキシ リンクまたは構成をコピーします。"
+                        },
+                        "paste": {
+                            "title": "ここに貼り付けてください",
+                            "body": "下のボックスをタップしてリンクを貼り付け、「テレビに送信」をタップします。"
+                        },
+                        "confirm": {
+                            "title": "テレビで確認",
+                            "body": "リンクがテレビに表示されます。リモコンでインポートを押します。実行するまでは何も追加されません。"
+                        }
+                    },
+                    "label": "サブスクリプションリンク",
+                    "hint": "サブスクリプションリンクまたは設定を貼り付けます",
+                    "send": "テレビに送る",
+                    "sentTitle": "テレビに送信されます",
+                    "sent": "テレビの「インポート」を押して追加します。以下に別のリンクを送信できます。",
+                    "empty": "まずリンクを貼り付けます。",
+                    "footer": "このページは、テレビで「プロファイルの追加」が開いている間、およびローカル ネットワーク上でのみ機能します。"
+                }
+            },
+            "update": "プロファイルを更新する",
+            "viewAllProfiles": "すべてのプロファイルを表示",
+            "activeProfileName": "アクティブなプロファイル名：「${name}」",
+            "nonActiveProfileName": "アクティブなプロファイルとして「${name}」を選択します",
+            "freeSubNotFound": "無料のサブスクリプションが見つかりませんでした",
+            "freeSubNotFoundForRegion": "「${region}」の無料サブスクリプションは見つかりませんでした",
+            "failedToLoad": "ロードに失敗しました",
+            "updateSubscriptions": "サブスクリプションを更新する",
+            "share": {
+                "title": "プロファイルを共有する",
+                "scanHint": "別のデバイスの Hiddify でスキャンして、このプロファイルを追加します",
+                "link": "サブスクリプションリンク",
+                "config": "構成",
+                "configHint": "このプロファイルが実行される完全な JSON (設定が含まれています)",
+                "configFailed": "構成を構築できませんでした",
+                "copy": "コピー",
+                "shareFile": "共有",
+                "saveFile": "保存",
+                "tooLargeToCopy": "クリップボードには大きすぎます: 共有するかファイルとして保存してください",
+                "toTv": {
+                    "button": "テレビに送る",
+                    "scanHint": "テレビで Hiddify を開き、+ をタップしてプロファイルを追加し、表示されるコードをスキャンします。両方のデバイスが同じ Wi-Fi 上にある必要があります。",
+                    "sent": "送信済み。テレビのインポートを押して追加します。",
+                    "notTvCode": "それは Hiddify TV コードではありません。テレビで [+] をタップしてプロファイルを追加し、表示します。",
+                    "expired": "テレビはこのコードでリンクを取得しなくなりました。テレビでプロファイルの追加画面を再度開き、新しいコードをスキャンします。",
+                    "busy": "テレビには待機中のリンクが多すぎます。テレビにインポートまたは破棄してから、もう一度試してください。",
+                    "unreachable": "テレビに届きませんでした。電話とテレビが同じ Wi-Fi ネットワーク上にあることを確認してください。"
+                }
+            },
+            "msg": {
+                "save": {
+                    "success": "プロファイルが保存されました"
+                },
+                "invalidUrl": "無効な URL",
+                "add": {
+                    "failure": "プロファイルの追加に失敗しました"
+                },
+                "update": {
+                    "success": "プロファイルを更新しました",
+                    "failure": "プロファイルの更新に失敗しました",
+                    "failureNamed": "「${name}」のアップデートに失敗しました",
+                    "bulkSuccess(plural, param=count)": {
+                        "one": "$count プロファイルが更新されました",
+                        "other": "$count プロファイルが更新されました"
+                    },
+                    "bulkPartial": "${success} が更新されました\n${failed} が失敗しました: ${names}"
+                },
+                "delete": {
+                    "success": "プロファイルが削除されました",
+                    "bulkSuccess(plural, param=count)": {
+                        "one": "$count プロファイルが削除されました",
+                        "other": "$count プロファイルが削除されました"
+                    },
+                    "bulkPartial": "${total} プロファイルの ${deleted} が削除されました"
+                }
+            },
+            "removeInactive": {
+                "action": "非アクティブなサブスクリプションを削除する",
+                "title": "非アクティブなサブスクリプションを削除する",
+                "hint": "これらのサブスクリプションは機能しなくなります。チェックされたものは削除されます。残しておきたいものはチェックを外します。",
+                "none": "非アクティブなサブスクリプションはありません",
+                "remove(plural, param=count)": {
+                    "one": "$countの削除",
+                    "other": "$countの削除"
+                },
+                "reason": {
+                    "expired": "期限切れ",
+                    "expiredOn": "${date} で期限切れ",
+                    "noTraffic": "トラフィック量がなくなった",
+                    "updateFailing": "アップデートが失敗し続ける",
+                    "updateFailingSince": "${date} 以降、アップデートが失敗する"
+                }
+            }
+        },
+        "profileDetails": {
+            "title": "プロファイル",
+            "lastUpdate": "最終更新",
+            "form": {
+                "nameHint": "プロファイル名",
+                "emptyName": "名前は必須です",
+                "invalidUrl": "無効な URL",
+                "urlHint": "完全な構成 URL",
+                "disableAutoUpdate": "自動アップデートをオフにする",
+                "autoUpdateInterval": "自動更新間隔",
+                "loading": "プロファイルを追加中…",
+                "retrying": "${failed} を試行しても失敗しました: ${reason}",
+                "retryingNext": "再試行中 (${next}/${of})…",
+                "adminPreference": "管理者権限",
+                "adminPreferenceAskEachTime": "毎回尋ねる",
+                "adminPreferencePreferAdmin": "常に管理者権限を使用する",
+                "adminPreferencePreferNoAdmin": "常に管理者の許可なしで続行します",
+                "adminPreferenceReset": "管理者権限については毎回尋ねます"
+            }
+        },
+        "logs": {
+            "title": "ログ",
+            "category": "カテゴリ",
+            "level": "レベル",
+            "recentLogs": "最近のログ",
+            "recentLogsMsg": "このページに表示される内容",
+            "errorLog": "アプリとコアのログ",
+            "errorLogMsg": "実行全体にわたる両方のエラー",
+            "coreLog": "コアログ",
+            "coreLogMsg": "コアが記録したすべて",
+            "coreCrash": "コアクラッシュ",
+            "coreCrashMsg": "最後にクラッシュしたときにコアは何をしていたか",
+            "exportToFile": "ファイルにエクスポート",
+            "linesMatch": "$count 行が一致する",
+            "fileSaved": "ファイルが保存されました",
+            "fileSaveFailed": "ファイルを保存できませんでした",
+            "coreLogLevel": "コアレベル",
+            "coreLogLevelMsg": "再接続後に有効になります",
+            "buffer": "バッファ",
+            "diagnostics": "診断レポート",
+            "diagnosticsMsg": "サーバーやパスワードを使用せずに、クラッシュ レポート、ログ、接続状態、設定を送信または保存します。",
+            "fullReport": "完全なレポート",
+            "toPhone": {
+                "title": "スマートフォンにダウンロード",
+                "scan": "スマートフォンのカメラでこのコードをスキャンして、$name をダウンロードします。",
+                "sameNetwork": "スマートフォンとこのテレビは同じ Wi-Fi ネットワーク上にある必要があります。",
+                "noNetwork": "このテレビはローカル ネットワーク上にありません。 Wi-Fi に接続してスマートフォンにファイルをダウンロードします。",
+                "downloaded": "スマートフォンにダウンロードされました"
+            }
+        },
+        "about": {
+            "title": "について",
+            "notAvailableMsg": "最新バージョンを使用しています",
+            "checkForUpdate": "アップデートを確認する",
+            "betaUpdates": "ベータ版のアップデート",
+            "betaUpdatesMsg": "新しいバージョンが全員にリリースされる前に入手してください",
+            "openWorkingDir": "作業ディレクトリを開く",
+            "sourceCode": "ソースコード",
+            "telegramChannel": "Telegram チャンネル",
+            "termsAndConditions": "利用規約",
+            "privacyPolicy": "プライバシーポリシー",
+            "reportProblem": "問題を報告する",
+            "reportProblemMsg": "ログとアプリの状態を開発者に送信します"
+        },
+        "settings": {
+            "title": "設定",
+            "resetTunnel": "VPN プロファイルをリセットする",
+            "options": {
+                "import": {
+                    "clipboard": "クリップボードからオプションをインポートする",
+                    "file": "ファイルからオプションをインポート"
+                },
+                "export": {
+                    "anonymousToClipboard": "匿名オプションをクリップボードにコピー",
+                    "anonymousToFile": "匿名オプションをファイルにエクスポート",
+                    "allToClipboard": "すべてのオプションをクリップボードにコピーします",
+                    "allToFile": "すべてのオプションをファイルにエクスポート"
+                },
+                "reset": "リセットオプション"
+            },
+            "general": {
+                "title": "一般的な",
+                "locale": "言語",
+                "themeMode": "テーマモード",
+                "themeModes": {
+                    "system": "システムのデフォルト",
+                    "dark": "ダークモード",
+                    "light": "ライトモード",
+                    "black": "ブラックモード"
+                },
+                "enableAnalytics": "分析をオンにする",
+                "enableAnalyticsMsg": "デバイスから分析とクラッシュ レポートを送信して、アプリの改善に役立てます",
+                "autoIpCheck": "接続IPを自動的にチェックする",
+                "reduceAnimations": "アニメーションを減らす",
+                "reduceAnimationsMsg": "バッテリーを節約するため、接続中は接続ボタンの周りのライトが点灯しないようにしてください。",
+                "dynamicNotification": "通知の表示速度",
+                "hapticFeedback": "触覚フィードバック",
+                "alwaysOnVpn": "常時接続の VPN",
+                "actionAtClosing": "ウィンドウを閉じたとき",
+                "autoStart": "ログイン時に開始",
+                "silentStart": "最小化して開始",
+                "ignoreBatteryOptimizations": "バッテリーの最適化をオフにする",
+                "ignoreBatteryOptimizationsMsg": "最適な VPN パフォーマンスを実現するために制限を削除します",
+                "memoryLimit": "メモリ制限",
+                "memoryLimitMsg": "メモリ不足エラーやアプリのクラッシュが頻繁に発生する場合はオンにしてください",
+                "connectionTestUrl": "接続テストURL",
+                "urlTestInterval": "URLテスト間隔",
+                "clashApiPort": "Clash API ポート",
+                "useSystemTlsEngine": "利用可能な場合はシステムの TLS を使用します",
+                "useSystemTlsEngineMsg": "TLS フィンガープリントのない接続では、このデバイスのチェックに合格すると、macOS、iOS、または Windows の TLS が使用されます。それ以外の場合は Chrome のように見えます。",
+                "uploadTestSize": "アップロードテストサイズ",
+                "megabytes": "$n MB",
+                "speedTest": "速度テスト"
+            },
+            "routing": {
+                "title": "ルーティング",
+                "routeRule": {
+                    "add": "ルールの追加",
+                    "delete": "ルールの削除",
+                    "duplicate": "重複ルール",
+                    "duplicated": "新しいルールとしてコピー: 必要に応じて編集します",
+                    "copyAll": "すべてコピー",
+                    "options": {
+                        "import": {
+                            "clipboard": "クリップボードからルールをインポートする",
+                            "file": "ファイルからルールをインポートする"
+                        },
+                        "export": {
+                            "clipboard": "ルールをクリップボードにコピー",
+                            "file": "ルールをファイルに保存"
+                        },
+                        "reset": "デフォルトのルールにリセットする"
+                    },
+                    "rule": {
+                        "title": "ルール",
+                        "onlyTunMode": "TUN モードでのみ使用可能",
+                        "notAvailableInThisPlatform": "このプラットフォームでは利用できません",
+                        "canNotBeEmpty": "空にすることはできません",
+                        "validUrlEx": "https://example.com",
+                        "validUrl": "有効な「URL」のようなもの\n@:pages.settings.routing.routeRule.rule.validUrlEx",
+                        "validProcessNameEx": "Chrome.exe または Google Chrome または Chrome",
+                        "validProcessName": "有効な「プロセス名」のような\n@:pages.settings.routing.routeRule.rule.validProcessNameEx",
+                        "validProcessPathEx": "C:\\Pro...\\chrome.exe\n/アプリ.../Google Chrome\n/usr/lib.../chrome",
+                        "validProcessPath": "有効な「プロセスパス」のようなもの\n@:pages.settings.routing.routeRule.rule.validProcessPathEx",
+                        "validPortRangeEx": "80または1:65000",
+                        "validPortRange": "有効な「ポート」または「ポート範囲」のような\n@:pages.settings.routing.routeRule.rule.validPortRangeEx",
+                        "validIpCidrEx": "8.8.8.8、10.0.0.0/24、または fd00::/8",
+                        "validIpCidr": "有効な IP CIDR のような\n@:pages.settings.routing.routeRule.rule.validIpCidrEx",
+                        "validDomainEx": "Google.com または dl.google.com",
+                        "validDomain": "有効な「ドメイン」のようなもの\n@:pages.settings.routing.routeRule.rule.validDomainEx",
+                        "validDomainSuffixEx": ".com または .ir",
+                        "validDomainSuffix": "有効な「ドメインサフィックス」のようなもの\n@:pages.settings.routing.routeRule.rule.validDomainSuffixEx",
+                        "builtinReadOnly": "組み込みルールは変更できません。それを複製し、コピーを編集します。",
+                        "tileTitle(map)": {
+                            "name": "名前",
+                            "outbound": "一致する場合は送信",
+                            "rule_set": "URL セット",
+                            "package_name": "パッケージ名",
+                            "process_name": "プロセス名",
+                            "process_path": "プロセスパス",
+                            "network": "ネットワーク",
+                            "port_range": "宛先ポート",
+                            "source_port_range": "送信元ポート",
+                            "protocol": "プロトコル",
+                            "ip_cidr": "宛先IP CIDR",
+                            "source_ip_cidr": "送信元IP CIDR",
+                            "domain": "ドメイン",
+                            "domain_suffixe": "ドメインサフィックス",
+                            "domain_keyword": "ドメインキーワード",
+                            "domain_regex": "ドメイン正規表現"
+                        },
+                        "outbound(map)": {
+                            "proxy": "プロキシ",
+                            "direct": "直接",
+                            "direct_with_fragment": "フラグメント付きダイレクト",
+                            "block": "ブロック"
+                        },
+                        "network(map)": {
+                            "all": "すべて",
+                            "tcp": "TCP",
+                            "udp": "UDP"
+                        },
+                        "protocol(map)": {
+                            "": "すべて",
+                            "tls": "TLS",
+                            "http": "HTTP",
+                            "quic": "QUIC",
+                            "stun": "STUN",
+                            "dns": "DNS",
+                            "bittorrent": "BitTorrent"
+                        }
+                    },
+                    "genericList": {
+                        "addNew": "新しい価値を追加する",
+                        "update": "値を更新する",
+                        "clearList": "リストをクリアする",
+                        "clearListMsg": "すべてのアイテムが削除されます"
+                    }
+                },
+                "builtinRules": {
+                    "tag": "組み込みルール",
+                    "bypassLan": "LAN をバイパス",
+                    "systemDirect": {
+                        "apple": "Appleのサービス",
+                        "microsoft": "Microsoft サービス",
+                        "android": "Androidサービス",
+                        "linux": "Linuxのアップデート"
+                    },
+                    "blockAds": "広告とマルウェア",
+                    "bypassRegion": "$region のサイト"
+                },
+                "appBasedRouting": {
+                    "title": "アプリベースのルーティング",
+                    "hideSysApps": "システムアプリを隠す",
+                    "listTitle": {
+                        "bypass": "バイパスされたアプリ",
+                        "proxy": "プロキシされたアプリ"
+                    },
+                    "chooseApps": "アプリの選択",
+                    "apps": {
+                        "one": "アプリ",
+                        "other": "アプリ"
+                    },
+                    "moreApps": {
+                        "one": "+$n アプリ",
+                        "other": "+$n アプリ"
+                    },
+                    "autoTag": "自動",
+                    "outsideVpn": "VPN の外側",
+                    "ruleWontApply": "VPN の外部では、ルールは適用されません",
+                    "notInstalled": "インストールされていません",
+                    "share": {
+                        "invite": "自動選択の改善にご協力ください",
+                        "removed": {
+                            "one": "$n 件を削除しました",
+                            "other": "$n 件を削除しました"
+                        },
+                        "added": {
+                            "one": "$n 件を追加しました",
+                            "other": "$n 件を追加しました"
+                        },
+                        "title": "変更を共有する",
+                        "where": "これらのアプリ名がすでに入力された状態で、GitHub 上で公開問題を開きます。共有するには、そこに送信してください。 GitHub アカウントが必要です。",
+                        "action": "GitHub で続行する"
+                    },
+                    "options": {
+                        "import": {
+                            "clipboard": "選択内容をクリップボードからインポート",
+                            "file": "ファイルから選択範囲をインポート",
+                            "msg": "Importing replaces your current selections.続行しますか？"
+                        },
+                        "export": {
+                            "clipboard": "選択範囲をクリップボードにコピー",
+                            "file": "選択範囲をファイルにエクスポート"
+                        },
+                        "clearAllSelections": "すべての選択をクリア"
+                    },
+                    "modes": {
+                        "proxy": "プロキシのみ",
+                        "bypass": "バイパス"
+                    },
+                    "autoSelection": {
+                        "title": "$regionに基づく自動選択",
+                        "performNow": "今すぐ更新",
+                        "updated": {
+                            "zero": "本日更新されました",
+                            "one": "$n 日前に更新",
+                            "other": "$n 日前に更新"
+                        },
+                        "noList": "この地域にはリストがありません",
+                        "loadFailed": "リストを読み込めませんでした",
+                        "restore": {
+                            "one": "自動選択 $n 件を復元",
+                            "other": "自動選択 $n 件を復元"
+                        },
+                        "restored": {
+                            "one": "自動選択 $n 件を復元しました",
+                            "other": "自動選択 $n 件を復元しました"
+                        }
+                    }
+                },
+                "region": "地域",
+                "regions": {
+                    "ir": "イラン (IR)",
+                    "cn": "中国 (cn)",
+                    "ru": "ロシア (ru)",
+                    "af": "アフガニスタン (af)",
+                    "id": "インドネシア (ID)",
+                    "tr": "トゥルキエ (トルコ)",
+                    "br": "ブラジル (br)",
+                    "other": "その他"
+                },
+                "balancerStrategy": {
+                    "title": "バランサー戦略",
+                    "roundRobin": "ラウンドロビン",
+                    "consistentHash": "一貫したハッシュ",
+                    "stickySession": "スティッキーセッション",
+                    "roundRobinDescription": "各接続は次のサーバーを使用するため、サイトでは IP の変更が確認される可能性があります",
+                    "consistentHashDescription": "各サイトは常に同じサーバーを使用します",
+                    "stickySessionDescription": "各サイトは再接続するまでランダムなサーバーを保持します"
+                },
+                "defaultProxy": {
+                    "title": "デフォルトのプロキシ",
+                    "lowest": "最小 Ping",
+                    "balance": "バランス",
+                    "first": "最初のプロキシ",
+                    "lowestDescription": "プロキシを選択するまでは、最も速いプロキシが使用されます",
+                    "balanceDescription": "プロキシを選択するまで、接続はすべてのプロキシに分散されます",
+                    "firstDescription": "プロキシを選択するまで、プロファイルの最初のプロキシが使用されます"
+                },
+                "resolveDestination": "宛先を解決する",
+                "ipv6Route": "IPv6",
+                "ipv6RouteHelpTitle": "IPv6 がオフになっているのはなぜですか?",
+                "ipv6RouteTurnOnTitle": "IPv6をオンにしますか?",
+                "ipv6RouteTurnOn": "オンにする",
+                "ipv6RouteHelp": "ほとんどのプロキシの出口には IPv6 がありません。\n\nプロキシが伝送できない接続は開いた直後に切断され、ブラウザは IPv4 経由で接続を再試行しないため、Google と YouTube は読み込めません。\n\nオンにすると、すべてのプロキシが接続テスト時に 1 回チェックされます。 IPv6 は、それを伝送するプロキシを介してのみ使用されます。それ以外のすべては気付かれずに IPv4 経由で送信されます。\n\nIPv6 は常に VPN の内部を通過し、VPN の周囲を通過することはありません。",
+                "ipv6Modes": {
+                    "ipv4Only": "オフ (IPv4 のみ)",
+                    "preferIpv4": "オン、IPv4 を優先",
+                    "preferIpv6": "オン、IPv6 を優先",
+                    "ipv4OnlyDescription": "アプリは IPv4 のみを使用します。 IPv6は即拒否されます。",
+                    "preferIpv4Description": "まずはIPv4。 IPv6 は、それを伝送することが検証されたプロキシを経由する場合のみ。",
+                    "preferIpv6Description": "まず IPv6、それを伝送することが検証されたプロキシを経由する場合のみ。"
+                }
+            },
+            "dns": {
+                "title": "DNS",
+                "remoteDns": "リモートDNS",
+                "remoteDnsDomainStrategy": "リモート DNS ドメイン戦略",
+                "directDns": "送信サーバーリゾルバー (直接)",
+                "directDnsDomainStrategy": "アウトバウンドドメイン戦略",
+                "enableFakeDns": "フェイク DNS を有効にする",
+                "domainStrategy": {
+                    "auto": "自動",
+                    "preferIpv6": "IPv6 を優先する",
+                    "preferIpv4": "IPv4 を優先する",
+                    "ipv4Only": "IPv4のみ",
+                    "ipv6Only": "IPv6のみ"
+                }
+            },
+            "inbound": {
+                "title": "インバウンド",
+                "serviceMode": "サービスモード",
+                "serviceModes": {
+                    "proxy": "プロキシサービスのみ",
+                    "systemProxy": "システムプロキシを設定する",
+                    "tun": "VPN",
+                    "router": "ルーター（ネットワーク全体）"
+                },
+                "shortServiceModes": {
+                    "proxy": "プロキシ",
+                    "systemProxy": "システムプロキシ",
+                    "tun": "VPN",
+                    "router": "ルーター"
+                },
+                "strictRoute": "厳格ルーティング",
+                "tunImplementation": "TUNの実装",
+                "tunImplementations": {
+                    "sing15": "Sing 15",
+                    "mixed": "混在",
+                    "system": "システム",
+                    "gvisor": "gVisor"
+                },
+                "mixedPort": "プロキシポート（SOCKS5/4、HTTP）",
+                "tproxyPort": "透過プロキシポート",
+                "directPort": "ダイレクトポート",
+                "redirectPort": "リダイレクトポート",
+                "lanSharing": "ローカルネットワーク上で共有する",
+                "connectionSharing": "接続の共有",
+                "qrCode": "QRコード",
+                "closedInVpn": "共有されない限り、VPN モードでは閉じられます",
+                "proxySecret": "プロキシシークレット",
+                "noSecret": "秘密はありません: ポートに到達するすべてのアプリまたはデバイスがそのポートを使用できます",
+                "generateSecret": "新規生成",
+                "removeSecret": "秘密を削除しますか?",
+                "removeSecretMsg": "シークレットがなければ、このデバイス上のすべてのアプリ、および共有中のネットワーク上のすべてのデバイスは、ユーザーまたはパスワードなしでプロキシを使用できます。ご自身の責任で取り外してください。",
+                "localProxy": "ローカルプロキシ",
+                "localProxyInVpn": "VPN モードで開いたままにする",
+                "localProxyInVpnHint": "アプリはすでに VPN を使用しています。プロキシを使用するように設定されたアプリのみ",
+                "localProxyAuth": "パスワードが必要",
+                "localProxyAuthHint": "ブラウザなどの一部のアプリは SOCKS パスワードを送信できません",
+                "notAsSystemProxy": "システムプロキシとして要求されていないため、プロキシを送信できません",
+                "lanGroup": "ローカルネットワーク共有",
+                "lanSharingPort": "共有ポート",
+                "otherPorts": "その他のポート",
+                "closedInVpnLocal": "VPNモードで閉じられています"
+            },
+            "tlsTricks": {
+                "title": "TLS のトリック",
+                "enable": "フラグメントをオンにする",
+                "packets": "断片化パケット",
+                "packetsTlsHello": "TLS Hello",
+                "packets1_1": "1-1",
+                "packets1_2": "1-2",
+                "packets1_3": "1-3",
+                "packets1_4": "1-4",
+                "packets1_5": "1-5",
+                "size": "フラグメントサイズ",
+                "sleep": "フラグメント遅延",
+                "mixedSniCase": {
+                    "enable": "混合 SNI ケースをオンにする"
+                },
+                "padding": {
+                    "enable": "パディングをオンにする",
+                    "size": "パディングサイズ"
+                }
+            },
+            "chain": {
+                "quick": {
+                    "off": "オフ",
+                    "extraSecurity": {
+                        "title": "追加のセキュリティ",
+                        "subtitle": "プロキシを信頼できない場合",
+                        "ipBy": "あなたのIPは$modeによって設定されています",
+                        "notTracked": "VPN プロバイダーはトラフィックを認識できません",
+                        "forPublic": "パブリックおよび匿名プロキシに適しています",
+                        "slower": "速度が低下する可能性があります"
+                    },
+                    "unblocker": {
+                        "title": "プロキシのブロック解除",
+                        "subtitle": "フィルタリングを通過したプロキシを取得します",
+                        "mayConnect": "フィルタリングされたプロキシが接続する可能性があります",
+                        "personalOnly": "個人プロキシにのみ役立ちます",
+                        "notForPublic": "パブリックプロキシには適さない",
+                        "slower": "プロキシは少し遅くなります"
+                    }
+                },
+                "title": "チェーン",
+                "subtitle": "追加のセキュリティとブロッカー解除",
+                "finalIp": "最終IP",
+                "levels": {
+                    "app": {
+                        "title": "アプリ",
+                        "msg": "開始点: アプリのトラフィックはここでチェーンに入り、次の層を通過して最終的なバイパスの準備をします。"
+                    },
+                    "extraSecurity": {
+                        "title": "追加のセキュリティ",
+                        "msg": "メインプロファイルが信頼できない場合でも、データのプライバシーを保つための追加のシールドを追加します"
+                    },
+                    "mainProfile": {
+                        "title": "メインプロファイル"
+                    },
+                    "unblocker": {
+                        "title": "アンブロッカー",
+                        "msg": "ネットワーク制限を回避するのに役立ちます。ヘルパーが接続すると、現在ブロックされている場合でも、メイン プロファイルは引き続き機能します。"
+                    },
+                    "filtering": {
+                        "title": "フィルタリング",
+                        "msg": "最終出口: トラフィックは、追加セキュリティ、メイン プロファイル、またはアンブロッカーなどのアクティブ レイヤーを通過します。それらの効果が適用されると、ローカル ネットワーク フィルタリングをバイパスするようにルーティングされます。"
+                    }
+                },
+                "warp": {
+                    "missingConfig": "WARP 設定がありません",
+                    "licenseKey": "ライセンスキー",
+                    "tunnel": "トンネル",
+                    "cleanIp": "クリーン IP",
+                    "port": "ポート",
+                    "noise": {
+                        "count": "ノイズカウント",
+                        "mode": "ノイズモード",
+                        "size": "ノイズサイズ",
+                        "delay": "ノイズ遅延",
+                        "modes": {
+                            "standard": "標準",
+                            "random": "ランダム",
+                            "quic": "QUIC (HTTPS)",
+                            "quicMimic": "QUIC ハンドシェイク",
+                            "dns": "DNS (google.com)",
+                            "dnsCloudflare": "DNS (cloudflare.com)",
+                            "sip": "SIP（VoIP通話）",
+                            "stun": "STUN（ビデオ通話）"
+                        },
+                        "title": "WireGuard ノイズ"
+                    },
+                    "endpoint": "終点",
+                    "endpointSources": {
+                        "profile": "Cloudflareによって割り当てられました",
+                        "scan": "スキャン",
+                        "custom": "カスタム"
+                    },
+                    "customServer": "住所",
+                    "mtu": "MTU",
+                    "customized": "カスタマイズされた",
+                    "scanner": {
+                        "title": "スキャナー",
+                        "searchNoise": "検索ノイズ",
+                        "maxRtt": "最大RTT (ミリ秒)",
+                        "timeout": "プローブのタイムアウト (ミリ秒)",
+                        "count": "調査するアドレス",
+                        "concurrency": "平行プローブ",
+                        "ports": "ポート",
+                        "cidrs": "範囲"
+                    },
+                    "masque": {
+                        "title": "マスク",
+                        "vhttp": "HTTPバージョン",
+                        "serverName": "サーバー名",
+                        "useIpv6": "IPv6 を優先する",
+                        "udpTimeout": "UDP タイムアウト (秒)",
+                        "keepalive": "UDP キープアライブ",
+                        "packetSize": "初期パケットサイズ",
+                        "reconnectDelay": "再接続遅延 (秒)",
+                        "tlsInsecure": "TLS検証をスキップする",
+                        "fragment": "フラグメントTLS",
+                        "fragmentDelay": "フラグメントフォールバック遅延 (ミリ秒)",
+                        "recordFragment": "TLS レコードを断片化する",
+                        "ech": "暗号化されたクライアント こんにちは",
+                        "echConfig": "ECH 構成",
+                        "echQueryServerName": "ECHクエリ名"
+                    },
+                    "awg": {
+                        "title": "アムネジアWG",
+                        "jc": "ジャンクパケット",
+                        "jmin": "最小ジャンクサイズ",
+                        "jmax": "最大ジャンクサイズ"
+                    }
+                },
+                "psiphon": {
+                    "selectServerRegion": "サーバー地域を選択してください",
+                    "regions": {
+                        "auto": "@:common.auto",
+                        "at": "オーストリア (で)",
+                        "au": "オーストラリア (au)",
+                        "be": "ベルギー (である)",
+                        "bg": "ブルガリア (ブルガリア)",
+                        "ca": "カナダ (約)",
+                        "ch": "スイス (ch)",
+                        "cz": "チェコ共和国 (cz)",
+                        "de": "ドイツ (デ)",
+                        "dk": "デンマーク (dk)",
+                        "ee": "エストニア (ee)",
+                        "es": "スペイン（エス）",
+                        "fi": "フィンランド (fi)",
+                        "fr": "フランス (フランス)",
+                        "gb": "イギリス (GB)",
+                        "hr": "クロアチア (時間)",
+                        "hu": "ハンガリー (胡)",
+                        "ie": "アイルランド (すなわち)",
+                        "in": "インド (インド)",
+                        "it": "イタリア（それ）",
+                        "jp": "日本 (jp)",
+                        "lv": "ラトビア (LV)",
+                        "nl": "オランダ (nl)",
+                        "no": "ノルウェー (いいえ)",
+                        "pl": "ポーランド (pl)",
+                        "pt": "ポルトガル (pt)",
+                        "ro": "ルーマニア (ro)",
+                        "rs": "セルビア (rs)",
+                        "se": "スウェーデン (se)",
+                        "sg": "シンガポール (シンガポール)",
+                        "sk": "スロバキア (sk)",
+                        "us": "米国（私たち）"
+                    }
+                },
+                "profile": {
+                    "selectProfile": "プロファイルの選択",
+                    "conduitPairingId": "コンジットペアリングID"
+                }
+            }
+        }
+    },
+    "components": {
+        "stats": {
+            "connection": "接続",
+            "traffic": "トラフィック",
+            "trafficLive": "ライブトラフィック",
+            "trafficTotal": "総トラフィック量",
+            "uplink": "アップリンク",
+            "downlink": "ダウンリンク",
+            "speed": "速度",
+            "totalTransferred": "総転送量"
+        },
+        "subscriptionInfo": {
+            "upload": "アップロード",
+            "download": "ダウンロード",
+            "total": "総トラフィック量",
+            "expireDate": "有効期限",
+            "expired": "期限切れ",
+            "noTraffic": "通信量の上限に達しました",
+            "remainingDuration(plural, param=days)": {
+                "one": "残り $days 日",
+                "other": "残り $days 日"
+            },
+            "remainingUnlimited": "無制限",
+            "remainingTrafficSemanticLabel": "${consumed} / ${total} トラフィックが消費されました",
+            "remainingTraffic": "残りのトラフィック",
+            "openWebPage": "ウェブページを開く",
+            "support": "サポート",
+            "openLinkTitle": "このリンクを開きますか？",
+            "openLinkAction": "開く"
+        }
+    },
+    "dialogs": {
+        "sortProfiles": {
+            "title": "並べ替え",
+            "sort": {
+                "name": "アルファベット順",
+                "lastUpdate": "最近更新された"
+            },
+            "direction": {
+                "newestFirst": "新しい順",
+                "oldestFirst": "古い順"
+            }
+        },
+        "warpLicense": {
+            "title": "Cloudflare WARP の同意",
+            "description(rich)": "Cloudflare WARP は、無料の WireGuard VPN プロバイダーです。これをオンにすると、Cloudflare WARP の ${tos(利用規約)} および ${privacy(プライバシーポリシー)} に同意したことになります。"
+        },
+        "psiphonLicense": {
+            "title": "Psiphon ライセンス契約",
+            "description(rich)": "Psiphon を使用すると、${tos(利用規約)} に同意し、${privacy(プライバシーポリシー)} を承認したことになります。続行する前に、これらをよく読んでください。"
+        },
+        "newVersion": {
+            "title": "利用可能なアップデート",
+            "msg": "@:common.appTitle の新しいバージョンが利用可能です。今すぐアップデートしますか？",
+            "currentVersion": "現在のバージョン",
+            "newVersion": "新しいバージョン",
+            "changelog": "新着情報",
+            "updateNow": "今すぐアップデート",
+            "downloading": "ダウンロード中…",
+            "installing": "インストーラーを起動しています…",
+            "allowInstall": "開いた設定で Hiddify にアプリのインストールを許可してから、もう一度試してください。",
+            "failed": "アップデートをインストールできませんでした。",
+            "openPage": "リリースページを開く",
+            "tryAgain": "再試行"
+        },
+        "confirmation": {
+            "settings": {
+                "import": {
+                    "msg": "これにより、すべての設定オプションがインポートされた値で上書きされます。続行しますか？"
+                }
+            },
+            "profile": {
+                "delete": {
+                    "title": "プロファイルの削除",
+                    "msg": "このプロファイルを削除しますか？これは元に戻せません。"
+                }
+            },
+            "appList": {
+                "import": {
+                    "msg": "これにより、バイパスとプロキシモードのアプリが置き換えられます。続行しますか？"
+                }
+            },
+            "routeRule": {
+                "delete": {
+                    "title": "ルールの削除",
+                    "msg": "「$rulename」ルールを削除しますか？これは元に戻せません。"
+                }
+            },
+            "addProfileByDeepLinkWarning": {
+                "title": "プロファイルを追加しますか?",
+                "message": "「${host}」からの外部リンクが新しいプロファイルを追加しようとしています。インポートしますか？"
+            },
+            "importRouteRuleByDeepLinkWarning": {
+                "title": "ルートルールをインポートしますか?",
+                "message": "ルート ルールにより、トラフィックの行き先が決まります。\n信頼できるソースからのみインポートしてください。"
+            }
+        },
+        "adminBgService": {
+            "vpnNeedsAdmin": {
+                "title": "すべてのアプリを VPN 経由で送信しますか?",
+                "vpnMode": "VPNモード",
+                "allApps": "すべてのアプリ",
+                "recommended": "推奨",
+                "systemProxyMode": "システムプロキシ",
+                "someApps": "ブラウザとほとんどのアプリ",
+                "switched": "システムプロキシモードに切り替わりました。設定で変更できます。",
+                "waitingTitle": "管理者の許可を待っています",
+                "waitingMsg": "Hiddify は、VPN モードを許可するのを待っています。",
+                "waitingWhere": "開いたウィンドウで:",
+                "waitingWindows": "「はい」をクリックします。",
+                "waitingMac": "Mac のパスワードを入力して確認します。",
+                "waitingLinux": "パスワードを入力して確認します。",
+                "back": "戻る",
+                "needsAdmin": "管理者が一度必要です",
+                "needsAdminAppImage": "開始するたびに管理者が必要",
+                "noAdmin": "管理者は必要ありません",
+                "someAppsExcept": "Telegram といくつかのアプリは除外されます",
+                "useVpn": "VPNモードを使用する",
+                "useSystemProxy": "システムプロキシを使用する",
+                "helpTooltip": "これは何ですか？",
+                "helpWhatTitle": "仕組み",
+                "helpProsTitle": "良い点",
+                "helpConsTitle": "覚えておいてください",
+                "helpVpn": {
+                    "what": "Hiddify はコンピュータに仮想ネットワークを追加し、ブラウザ、Telegram、ゲーム、アップデートなど、すべてのアプリのインターネット トラフィックが独自に仮想ネットワークを通過します。各アプリで何も設定する必要はありません。",
+                    "pros": [
+                        "すべてのアプリは Hiddify を通過し、各アプリには設定がありません。",
+                        "Telegram やゲームなど、プロキシ設定を無視するアプリも動作します。",
+                        "名前検索 (DNS) も Hiddify を経由するため、そのようにブロックされたサイトも開きます。"
+                    ],
+                    "cons": [
+                        "初めて、コンピュータは Hiddify のバックグラウンド サービスをインストールするために管理者の許可を求めます。その後は何も聞かずに接続されます。",
+                        "使用中は他の VPN アプリをオフにします。2 つ同時に使用するとお互いの邪魔になります。"
+                    ]
+                },
+                "helpSystemProxy": {
+                    "what": "Hiddify はコンピュータのプロキシ設定を変更します。 Web ブラウザなど、その設定に従うアプリは Hiddify 経由でトラフィックを送信します。残りは、あたかも Hiddify がオフであるかのように、直接接続します。",
+                    "pros": [
+                        "管理者の許可は必要ありません。",
+                        "オンとオフの切り替えが速く、Hiddify は切断すると設定を元に戻します。",
+                        "コンピュータ上の他のネットワーク ツールと連携して動作します。"
+                    ],
+                    "cons": [
+                        "Telegram、多くのゲーム、一部の更新ツールなど、システム プロキシを無視するアプリは保護されません。",
+                        "機能しなくなった場合は、代わりに VPN モードを選択してください。"
+                    ]
+                }
+            },
+            "proxyNeedsAdmin": {
+                "title": "管理者権限を推奨",
+                "msg": "このプロファイルの一部の設定は、管理者権限を使用した方が適切に機能します。管理者権限を使用して実行することも、管理者権限なしで続行してこの接続の設定をオフにすることもできます。",
+                "seeConfigs": "設定を表示",
+                "hideConfigs": "設定を非表示",
+                "neverAskAgain": "このプロファイルでは今後確認しない",
+                "runAsAdmin": "管理者として実行",
+                "continueWithoutAdmin": "管理者の許可なしで続行します",
+                "elevationFailedTitle": "管理者の許可を取得できませんでした",
+                "elevationFailedMsg": "管理者のプロンプトが拒否されたか、失敗しました。再試行するか、この接続に対する管理者の許可なしで続行してください。",
+                "tryAgain": "再試行"
+            }
+        },
+        "experimentalNotice": {
+            "title": "実験的な機能が使用中",
+            "msg": "接続品質に影響を与え、予期しないエラーを引き起こす可能性のあるいくつかの実験的な機能を有効にしました。これらのオプションは、[設定] でいつでも変更またはリセットできます。",
+            "disable": "二度と表示しないでください"
+        },
+        "noActiveProfile": {
+            "title": "プロファイルを選択",
+            "msg": "始めましょう。 VPN サーバーの詳細を含む接続プロファイルを追加します。\n\nまだサーバーがありませんか?問題ない。以下のガイドは、無料でセットアップする方法を示しています。",
+            "helpBtn": {
+                "label": "方法を教えてください",
+                "url": "https://hiddify.com/manager/"
+            }
+        },
+        "unknownDomainsWarning": {
+            "title": "まずはこのリンクをチェックしてください",
+            "cannotVerify": "このリンクは検証されていません",
+            "avoidIfUnsure": "完全に確信が持てない場合は、支払いをしたり、機密情報を共有したりしないでください",
+            "ownResponsibility": "続行する場合は自己責任で行ってください",
+            "open": "開く",
+            "openIn": "オープン (${seconds})"
+        },
+        "proxyInfo": {
+            "fullTag": "フルタグ",
+            "type": "タイプ",
+            "status": "状態",
+            "testTime": "試験時間",
+            "testDelay": "テストの遅延",
+            "isSelected": "選択済み",
+            "isGroup": "グループ",
+            "isSecure": "安全な",
+            "port": "ポート",
+            "host": "ホスト",
+            "ip": "IP",
+            "countryCode": "国コード",
+            "region": "地域",
+            "city": "市",
+            "asn": "ASN",
+            "organization": "組織",
+            "location": "位置",
+            "postalCode": "郵便番号",
+            "download": "ダウンロード",
+            "upload": "アップロード",
+            "ping": "Ping",
+            "speed": "速度",
+            "server": "サーバ",
+            "country": "国",
+            "tapToTest": "タップしてテストします",
+            "error": "なぜ失敗したのか",
+            "keepLoaded": "プロキシをピン留め",
+            "keepLoadedBody": "ping が何であれ、最速のものと並んでロードされ、テストされたままになります。",
+            "changeCountry": "国を変更する"
+        },
+        "windowClosing": {
+            "askEachTime": "毎回尋ねる",
+            "alertMessage": "アプリを非表示にするか終了しますか?",
+            "remember": "この選択を覚えておいてください"
+        },
+        "qrCode": {
+            "copyFullLink": "リンク全体をコピーする",
+            "copied": "コピーされました",
+            "lanLine": "SOCKS5・同一ネットワークのみ",
+            "noLocalNetwork": "ローカルネットワークが見つかりません",
+            "ip": "IP",
+            "port": "ポート",
+            "username": "ユーザー名",
+            "password": "パスワード",
+            "showPassword": "パスワードを表示",
+            "hidePassword": "パスワードを隠す"
+        },
+        "qrScanner": {
+            "notFound": "この画像には QR コードが見つかりません"
+        },
+        "crashReport": {
+            "recommended": "推奨",
+            "email": "メール",
+            "localOnly": "ローカルのみ",
+            "localOnlyMsg": "何も送信されません。保存するか、中身を確認するか、後で自分で送信するかです。",
+            "scrubSecrets": "IP、ドメイン、キーの削除",
+            "encryptingLogs": "ログの暗号化",
+            "notEncrypted": "ログは暗号化されません",
+            "title": "前回 Hiddify がクラッシュしました",
+            "msg": "問題を修正できるようレポートをお送りください。ログも同梱されます。",
+            "sendHiddify": "Hiddify に送信",
+            "sendHiddifyMsg": "アプリ自体がレポートをアップロードします",
+            "sent": "レポートが送信されました。ありがとう！",
+            "sendFailed": "レポートを送信できませんでした。代わりにメールまたは Telegram をお試しください。",
+            "subject": "Hiddify クラッシュレポート",
+            "problemTitle": "問題を報告する",
+            "problemMsg": "何が問題だったか教えてください。ログも同梱されます。",
+            "description": "何が起きましたか？ (任意)",
+            "descriptionHint": "あなたがしたこと、期待したこと、代わりに見たもの",
+            "problemSubject": "Hiddify 問題レポート",
+            "back": "戻る",
+            "chooseHow": "どのように送りたいですか？",
+            "steps": {
+                "preparing": "ログと設定を収集しています…",
+                "prepareFailed": "レポートを作成できませんでした。戻ってもう一度試してください。",
+                "uploading": "アップロード中…",
+                "save": "レポートを保存する",
+                "saveDesktopMsg": "保管場所を選択してください",
+                "saveMobileMsg": "メニューで、「ファイルに保存」または「ダウンロード」を選択します",
+                "openBot": "サポートボットを開いて「開始」をタップします",
+                "openBotButton": "ボットを開く",
+                "openMail": "メールアプリを開きます",
+                "openMailMsg": "件名が入力された $address への新しいメッセージ",
+                "openMailButton": "メールを開く",
+                "attachSend": "レポートを新しいメッセージに添付して送信します",
+                "openGithub": "新しい GitHub の問題を開く",
+                "openGithubMsg": "GitHub にサインインします。説明、プラットフォーム、バージョン、システムが入力されます。",
+                "openGithubButton": "GitHubを開く",
+                "dropInIssue": "レポートを添付して「作成」をクリックします",
+                "telegramPrivate": "プライベート: Hiddify サポート チームのみがレポートを閲覧できます。",
+                "emailPrivate": "プライベート: Hiddify チームのみがレポートを読み取ります。",
+                "attachInChat": "ボットチャットにレポートを添付して送信します",
+                "attachHow": "ファイルをドラッグするか、クリップを使用します",
+                "dropInIssueHow": "ファイルを「追加コンテキスト」にドラッグするか、そのボックスの下にあるバーをタップします",
+                "ready": "レポートの準備ができました",
+                "saveUnencryptedCopy": "暗号化されていないコピーを保存する"
+            },
+            "trace": {
+                "offerTitle": "問題の瞬間を捉える",
+                "offerMsg": "詳細ログをオンにして、問題をもう一度発生させてから送信します。この方法により、より早く原因を見つけることができます。",
+                "step1": "詳細ログは $minutes 分間オンになります",
+                "step1Msg": "その後は自動的にオフになります",
+                "step2": "再度接続して問題を再現する",
+                "step2Msg": "問題が起きたときと同じ操作をしてください",
+                "step2Connected": "Hiddify は自動的に再接続してログを開始します。次に、先ほど起きた問題を再現してください。",
+                "step3": "ここに戻ってレポートを送信してください",
+                "step3Msg": "問題を再度報告し、確認した内容を説明してください",
+                "privacy": "IP、ドメイン、キーは、デバイスから何かが流出する前に削除されます。 $minutes 分後にログが通常に戻ります。",
+                "start": "詳細なロギングを開始する",
+                "skip": "スキップ",
+                "gotIt": "了解",
+                "connect": "接続する",
+                "onTitle": "詳細ログがオンになっています",
+                "onMsg": "問題を再現してください。確認できたらここに戻ってください。",
+                "bannerTitle": "詳細ログ · 残り $time",
+                "bannerMsg": "何が起こったのか説明し、「続行」を押してください",
+                "stop": "停止",
+                "ended": "詳細なロギングが終了しました。 「問題を報告」から送信してください。"
+            }
+        },
+        "keepTop": {
+            "title": "大規模なサブスクリプション",
+            "subtitle": "$count プロキシ · 実行するとバッテリー、データ、メモリがすべて消費されます",
+            "hint": "リストの最後からいつでも元に戻すことができます。",
+            "keeping": "最速の $keep 個が起動し、他はスリープします",
+            "all": "すべての $count が実行される",
+            "keep": "$keep を最速に保つ",
+            "useAll": "すべての $count を使用",
+            "howMany": "同時に動かす数",
+            "pickByHand": "自分でプロキシを選択する",
+            "region": "地域",
+            "anyRegion": "どの地域でも",
+            "keepAnswering": "動作中のものを保持",
+            "keepingAnswering": "動作するものだけが実行されます",
+            "answering": "動作中",
+            "everyOne": "全て",
+            "quick": "クイックテスト",
+            "quickHint": "最速のものが見つかると停止します",
+            "quickHelp": "それは何をするのですか？",
+            "quickFirst": "前回の最速のものが最初にテストされます",
+            "quickStop": "以前は残りが遅くなったらテストが停止します",
+            "quickNew": "新しいプロキシ、および 1 日テストされなかったプロキシは常にテストされます"
+        },
+        "keepTags": {
+            "title": "プロキシの選択",
+            "hint": "接続するたびに、これらのみが実行されます。",
+            "search": "検索",
+            "all": "すべて選択",
+            "none": "クリア",
+            "run": "この $n 個を使用",
+            "sort": "並べ替え",
+            "sortProfile": "プロファイルの順序",
+            "sortPing": "Ping",
+            "sortDownload": "ダウンロード",
+            "sortUpload": "アップロード",
+            "selectFastest": "$n最速",
+            "statusChosen": "選択済み",
+            "statusAnswering": "応答する",
+            "statusPaused": "スリープ中",
+            "paused": "$n プロキシはスリープ状態です。ping が送信されず、復帰するまでテストできません。",
+            "wake": "すべてスリープ解除してテスト",
+            "offline": "接続して ping を確認し、テストします。",
+            "offlineTitle": "接続されていません",
+            "shown": "$nを表示",
+            "noMatch": "プロキシ一致はありません",
+            "chosenHint": "上のプロキシをタップして選択します",
+            "allShown": "それらはすべて上記のリストにあります",
+            "notShown": "示されていない:",
+            "protocol": "プロトコル",
+            "country": "地域",
+            "anyProtocol": "任意のプロトコル",
+            "anyCountry": "どの地域でも",
+            "otherCountries": "その他"
+        },
+        "localProxy": {
+            "steps": [
+                "アプリのプロキシ設定を開きます",
+                "SOCKS5 または HTTP を選択します",
+                "以下の値を入力します · タップしてコピーします",
+                "Hiddify を接続したままにする"
+            ],
+            "hint": "プロキシモード・使い方",
+            "setPassword": "パスワードを設定する",
+            "removePassword": "パスワードを削除する",
+            "manual": "手動",
+            "dontShowAgain": "二度と表示しないでください",
+            "thisDevice": "このデバイス",
+            "otherDevices": "その他のデバイス",
+            "server": "サーバ",
+            "noPassword": "パスワードが設定されていません",
+            "turnOnSharing": "共有をオンにする",
+            "copyLink": "リンクをコピー",
+            "telegramLink": "Telegram リンク",
+            "fullLink": "リンク全体",
+            "portRange": "1024 ～ 65535 のポートを使用します",
+            "passwordTooShort": "少なくとも 4 文字",
+            "edit": "編集"
+        },
+        "dbNewerThanApp": {
+            "title": "保存されたデータは新しいバージョンのものです",
+            "msg": "プロファイルと設定は Hiddify の新しいバージョンで保存されており、この古いバージョンではそれらを読み取ることができません。最新バージョンをインストールして保持するか、削除してこのバージョンを使用します。",
+            "deleteData": "データの消去",
+            "deleteConfirm": "保存されたデータは消去されます。サブスクリプションとローカル プロファイルは、可能な場合には再度追加されます。新しいバージョンで保存されたものはすべて失われます。",
+            "downloadLatest": "最新バージョンをダウンロード"
+        },
+        "dbBroken": {
+            "title": "保存されたデータを開けません",
+            "msg": "Hiddify は保存されたプロファイルを開けませんでした。保存されたデータを消去して、最初からやり直します。サブスクリプションとローカル プロファイルは可能な場合には再度追加され、設定は保持されます。",
+            "wipeData": "データの消去",
+            "wipeConfirm": "保存されたデータは消去され、Hiddify が再度開始されます。まだ読み取ることができるプロファイルは再度追加されます。残りは回復できません。",
+            "copyError": "エラーをコピー"
+        },
+        "telegramChannel": {
+            "title": "Telegram で Hiddify に参加する",
+            "msg": "公式 Hiddify チャンネルをフォローして、ニュース、新しいリリース、つながりを保つためのヒントを入手してください。",
+            "join": "チャンネルに参加する"
+        }
+    },
+    "connection": {
+        "tapToConnect": "タップして接続します",
+        "connect": "接続する",
+        "connecting": "接続中…",
+        "waiting": "自由を求めて…",
+        "noAvailableProxies": "接続に失敗しました",
+        "hotReloading": "変更を適用しています…",
+        "connected": "接続済み",
+        "disconnect": "切断する",
+        "disconnecting": "切断中…",
+        "failed": "接続できませんでした",
+        "slow": "いつもより時間がかかります…",
+        "tapToRetry": "タップして再試行してください",
+        "errorDetails": "エラーの詳細",
+        "reconnect": "再接続",
+        "reconnectMsg": "変更を適用するために再接続しています…",
+        "health": {
+            "title": "接続チェック",
+            "allGood": "トラフィックが通過します",
+            "pickDead": "選択したプロキシが応答しません",
+            "hopPending": "${chain} が接続中です…",
+            "hopFailed": "${chain}が接続できませんでした",
+            "coreTesting": "サーバーをテストしています…",
+            "coreNone": "どのサーバーも応答しません",
+            "fastest": "最速のサーバー",
+            "yourServer": "選択されたプロキシ",
+            "notResponding": "応答しない",
+            "testing": "テスト中…",
+            "useFastest": "最速に切り替える",
+            "hopReady": "接続済み",
+            "hopConnecting": "接続中…",
+            "hopBroken": "接続できませんでした",
+            "hopNoReply": "接続されていますが、応答がありません",
+            "hopBlocked": "選択したプロキシが応答するのを待ちます",
+            "retry": "再テスト",
+            "change": "変更",
+            "turnOff": "オフにする"
+        }
+    },
+    "errors": {
+        "unexpected": "予期しないエラー",
+        "connection": {
+            "unexpected": "予期しない接続エラー",
+            "timeout": "接続タイムアウト",
+            "badResponse": "無効なサーバー応答",
+            "connectionError": "接続エラー",
+            "badCertificate": "無効な証明書"
+        },
+        "profiles": {
+            "unexpected": "予期しないエラー",
+            "notFound": "プロファイルが見つかりません",
+            "invalidConfig": "無効な構成",
+            "invalidUrl": "無効な URL",
+            "canceledByUser": "ユーザーによりキャンセルされました"
+        },
+        "download": {
+            "details": "詳細",
+            "errorCode": "エラーコード",
+            "technicalDetails": "技術的な詳細",
+            "whatToTry": "試せるもの",
+            "copyDetails": "詳細をコピーする",
+            "side": {
+                "provider": "VPNプロバイダーのサーバー",
+                "subscription": "あなたのサブスクリプション",
+                "network": "あなたのつながり",
+                "unknown": "原因不明"
+            },
+            "path": {
+                "title": "止まった場所",
+                "device": "お使いのデバイス",
+                "internet": "インターネット",
+                "provider": "VPNプロバイダー"
+            },
+            "serverError": {
+                "title": "VPN プロバイダーのサーバーに問題がある",
+                "why": "VPN プロバイダーのサーバーがエラー (コード $code) で応答しました。デバイスとアプリは正常です。",
+                "tips": [
+                    "数分後にもう一度お試しください",
+                    "引き続き発生する場合は、VPN プロバイダーに問い合わせてください"
+                ]
+            },
+            "notFound": {
+                "title": "サブスクリプションが見つかりません",
+                "why": "このリンクにはサブスクリプションはありません。",
+                "tips": [
+                    "リンク全体をコピーしたことを確認してください",
+                    "VPN プロバイダーに新しいリンクを問い合わせます。サブスクリプションが削除されている可能性があります。"
+                ]
+            },
+            "denied": {
+                "title": "VPN プロバイダーがこのリンクを拒否しました",
+                "why": "VPN プロバイダーのサーバーはこのサブスクリプションを受け入れませんでした。",
+                "tips": [
+                    "サブスクリプションの有効期限が切れたか、オフになっているか、データを使い果たしている可能性があります",
+                    "VPN プロバイダーに問い合わせて確認または更新してください"
+                ]
+            },
+            "tooManyRequests": {
+                "title": "試行回数が多すぎます",
+                "why": "VPN プロバイダーのサーバーがあなたから受信しているリクエストが多すぎます。",
+                "tips": [
+                    "数分待ってからもう一度お試しください"
+                ]
+            },
+            "badStatus": {
+                "title": "サーバーがエラーで応答しました",
+                "why": "VPN プロバイダーのサーバーが予期しないエラー (コード $code) で応答しました。",
+                "tips": [
+                    "リンクを確認してください",
+                    "VPNプロバイダーに問い合わせてください"
+                ]
+            },
+            "tooLarge": {
+                "title": "サブスクリプションが大きすぎます",
+                "why": "サーバーは、アプリが読み取れる量を超えるデータを送信しました。",
+                "tips": [
+                    "これがサブスクリプションリンクであることを確認してください",
+                    "VPNプロバイダーに問い合わせてください"
+                ]
+            },
+            "noInternet": {
+                "title": "インターネット接続がありません",
+                "why": "お使いのデバイスはインターネットに接続されていません。",
+                "tips": [
+                    "Wi-Fi またはモバイルデータを確認してください",
+                    "機内モードがオフになっていることを確認してください"
+                ]
+            },
+            "dns": {
+                "title": "サーバーアドレスが見つかりません",
+                "why": "サーバー名が見つかりませんでした。",
+                "tips": [
+                    "リンク先でタイプミスがないか確認してください",
+                    "ネットワークがこのアドレスをブロックしている可能性があります。Wi-Fi の代わりにモバイル データなどの別のネットワークを試してください。",
+                    "VPN プロバイダーに別のリンクを問い合わせます"
+                ]
+            },
+            "certificate": {
+                "title": "サーバーの証明書が信頼されていません",
+                "why": "サーバーのセキュリティ証明書が無効であるか、ネットワーク上の何かが接続を傍受しています。",
+                "tips": [
+                    "デバイスの日付と時刻が正しいことを確認してください",
+                    "別のネットワークを試してください",
+                    "VPNプロバイダーに問い合わせてください"
+                ]
+            },
+            "reset": {
+                "title": "接続が切断されました。フィルタリングされた可能性があります",
+                "why": "サーバーのセットアップ中にサーバーへの接続が切断されました。これは通常、ネットワークまたはインターネットプロバイダーがこのサーバーをフィルタリングしていることを意味します。",
+                "tips": [
+                    "Wi-Fi の代わりにモバイル データなど、別のネットワークを試してください。",
+                    "VPN プロバイダーに別のリンクを問い合わせます"
+                ]
+            },
+            "tls": {
+                "title": "安全な接続に失敗しました",
+                "why": "サーバーへの安全な接続をセットアップできませんでした。ネットワークがフィルタリングしている可能性があります。",
+                "tips": [
+                    "別のネットワークを試してください",
+                    "VPN プロバイダーに別のリンクを問い合わせます"
+                ]
+            },
+            "refused": {
+                "title": "サーバーが接続を拒否しました",
+                "why": "サーバーは接続を受け入れていません。ダウンしているか、リンクが間違っている可能性があります。",
+                "tips": [
+                    "後でもう一度試してください",
+                    "リンクを確認してください",
+                    "VPNプロバイダーに問い合わせてください"
+                ]
+            },
+            "timeout": {
+                "title": "サーバーが応答しませんでした",
+                "why": "サーバーは時間内に応答しませんでした。ダウンしているか、ネットワークがブロックしている可能性があります。",
+                "tips": [
+                    "もう一度やり直してください",
+                    "Wi-Fi の代わりにモバイル データなど、別のネットワークを試してください。",
+                    "VPNプロバイダーに問い合わせてください"
+                ]
+            },
+            "unknown": {
+                "title": "サブスクリプションをダウンロードできませんでした",
+                "why": "サブスクリプションのダウンロード中に問題が発生しました。",
+                "tips": [
+                    "インターネット接続とリンクを確認して、もう一度試してください",
+                    "失敗し続ける場合は、詳細をコピーして VPN プロバイダーに送信してください。"
+                ]
+            }
+        },
+        "connectivity": {
+            "unexpected": "予期せぬ失敗",
+            "missingVpnPermission": "VPN 権限がありません",
+            "missingNotificationPermission": "通知権限がありません",
+            "core": "コアエラー"
+        },
+        "singbox": {
+            "serviceNotRunning": "サービスが実行されていません",
+            "missingPrivilege": "権限がありません",
+            "missingPrivilegeMsg": "VPN モードを開始できません。管理者としてアプリを再起動するか、サービス モードを変更します。",
+            "tunAddressInUse": "別のVPNがアクティブです",
+            "tunAddressInUseMsg": "VPN モードを開始できません。他の VPN をオフにするか、サービス モードを変更します。",
+            "invalidConfigOptions": "無効な構成オプション",
+            "invalidConfig": "無効な構成",
+            "missingConfig": "このプロファイルの構成がありません。プロファイルを更新するか、再度追加します。"
+        },
+        "warp": {
+            "missingLicense": "WARPライセンスが必要です",
+            "missingLicenseMsg": "このプロファイルは WARP を使用します。続行するには、WARP ライセンスに同意してください。"
+        },
+        "psiphon": {
+            "missingLicense": "Psiphon ライセンスが必要です",
+            "missingLicenseMsg": "このプロファイルはPsiphonを使用します。続行するには、Psiphon ライセンスに同意してください。"
+        }
+    }
+}
